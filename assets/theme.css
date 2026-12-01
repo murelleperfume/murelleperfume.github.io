@@ -450,3 +450,28 @@ form.card{
 .rev-shots img{flex:0 0 82%;max-width:340px;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:var(--radius);scroll-snap-align:center;box-shadow:0 2px 14px rgba(0,0,0,.08);background:#fff;}
 .rev-hint{text-align:center;font-size:11px;color:var(--muted);margin:0 0 18px;}
 @media(min-width:760px){.rev-shots{flex-wrap:wrap;justify-content:center;overflow:visible;margin:0 0 20px;}.rev-shots img{flex:0 0 calc(33% - 12px);}.rev-hint{display:none;}}
+
+/* original bottle thumbnail */
+.p-img::after{content:var(--olabel);position:absolute;left:10px;bottom:10px;width:86px;height:116px;box-sizing:border-box;background:#fff var(--orig) center 6px/calc(100% - 12px) 86px no-repeat;border:1px solid #e3e3e3;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,.15);display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px;font-size:11px;color:#222;pointer-events:none}
+.p-wrap:has(a[href$="?p=drakkar"]){--olabel:"\0627\0644\0623\0635\0644\064a";--orig:url(../img/orig/1-drakkar.webp)}
+.p-wrap:has(a[href$="?p=libre"]){--olabel:"\0627\0644\0623\0635\0644\064a";--orig:url(../img/orig/2-libre.webp)}
+.p-wrap:has(a[href$="?p=212-vip"]){--olabel:"\0627\0644\0623\0635\0644\064a";--orig:url(../img/orig/3-212-vip.webp)}
+.p-wrap:has(a[href$="?p=althair"]){--olabel:"\0627\0644\0623\0635\0644\064a";--orig:url(../img/orig/4-althair.webp)}
+.p-wrap:has(a[href$="?p=ameer-al-oud"]){--olabel:"\0627\0644\0623\0635\0644\064a";--orig:url(../img/orig/5-ameer-al-oud.webp)}
+.p-wrap:has(a[href$="?p=black-afgano"]){--olabel:"\0627\0644\0623\0635\0644\064a";--orig:url(../img/orig/6-black-afgano.webp)}
+.p-wrap:has(a[href$="?p=burberry-her"]){--olabel:"\0627\0644\0623\0635\0644\064a";--orig:url(../img/orig/7-burberry-her.webp)}
+.p-wrap:has(a[href$="?p=dior-homme-parfum"]){--olabel:"\0627\0644\0623\0635\0644\064a";--orig:url(../img/orig/8-dior-homme-parfum.webp)}
+.p-wrap:has(a[href$="?p=flame-of-tropics"]){--olabel:"\0627\0644\0623\0635\0644\064a";--orig:url(../img/orig/9-flame-of-tropics.webp)}
+.p-wrap:has(a[href$="?p=good-girl"]){--olabel:"\0627\0644\0623\0635\0644\064a";--orig:url(../img/orig/10-good-girl.webp)}
+.p-wrap:has(a[href$="?p=gucci-rush"]){--olabel:"\0627\0644\0623\0635\0644\064a";--orig:url(../img/orig/11-gucci-rush.webp)}
+.p-wrap:has(a[href$="?p=invictus"]){--olabel:"\0627\0644\0623\0635\0644\064a";--orig:url(../img/orig/12-invictus.webp)}
+.p-wrap:has(a[href$="?p=la-vie-est-belle"]){--olabel:"\0627\0644\0623\0635\0644\064a";--orig:url(../img/orig/13-la-vie-est-belle.webp)}
+.p-wrap:has(a[href$="?p=megamare"]){--olabel:"\0627\0644\0623\0635\0644\064a";--orig:url(../img/orig/14-megamare.webp)}
+.p-wrap:has(a[href$="?p=midnight-rose"]){--olabel:"\0627\0644\0623\0635\0644\064a";--orig:url(../img/orig/15-midnight-rose.webp)}
+.p-wrap:has(a[href$="?p=one-million"]){--olabel:"\0627\0644\0623\0635\0644\064a";--orig:url(../img/orig/16-one-million.webp)}
+.p-wrap:has(a[href$="?p=stronger-with-you"]){--olabel:"\0627\0644\0623\0635\0644\064a";--orig:url(../img/orig/17-stronger-with-you.webp)}
+.p-wrap:has(a[href$="?p=suv"]){--olabel:"\0627\0644\0623\0635\0644\064a";--orig:url(../img/orig/18-suv.webp)}
+.p-wrap:has(a[href$="?p=swye"]){--olabel:"\0627\0644\0623\0635\0644\064a";--orig:url(../img/orig/19-swye.webp)}
+.p-wrap:has(a[href$="?p=velvet-cask"]){--olabel:"\0627\0644\0623\0635\0644\064a";--orig:url(../img/orig/20-velvet-cask.webp)}
+.p-wrap:has(a[href$="?p=versace-bright-crystal"]){--olabel:"\0627\0644\0623\0635\0644\064a";--orig:url(../img/orig/21-versace-bright-crystal.webp)}
+.p-wrap:has(a[href$="?p=violia"]){--olabel:"\0627\0644\0623\0635\0644\064a";--orig:url(../img/orig/22-violia.webp)}
