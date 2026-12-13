@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>اطلب أونلاين | Murelle Perfume موريل</title>
-<meta name="description" content="اطلب عطرك من موريل أونلاين: املأ البيانات وهنوصلك للتأكيد. توصيل لكل المحافظات وعرض الباقات: زجاجة ٣٠٠، اتنين ٥٤٠، تلاتة ٦٦٦ جنيه.">
+<meta name="description" content="اطلب عطرك من موريل أونلاين: املأ البيانات وهنوصلك للتأكيد. توصيل لكل المحافظات وعرض الباقات على ٥٠ مل (٣٠٠ / ٥٤٠ / ٦٦٦) و١٠٠ مل (٦٠٠ / ١٠٨٠ / ١٣٣٢ جنيه).">
 <link rel="canonical" href="https://murelleperfume.github.io/order.html">
 <link rel="icon" href="img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,7 +20,7 @@
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js')})}</script>
 </head>
 <body>
-<div class="topbar"><a href="index.html">عرض الباقات: زجاجة ٣٠٠ &middot; اتنين ٥٤٠ &middot; تلاتة ٦٦٦ جنيه</a></div>
+<div class="topbar"><a href="index.html">عرض الباقات &middot; ٥٠ مل ٣٠٠/٥٤٠/٦٦٦ &middot; ١٠٠ مل ٦٠٠/١٠٨٠/١٣٣٢ جنيه</a></div>
 
 <header>
   <div class="container">
@@ -144,7 +144,7 @@
       <a class="btn btn-store" href="index.html#catalog">شوف باقي العطور</a>
     </div>
 
-    <p class="wa-alt" id="offer">تفضل تطلب على واتساب؟ <a href="https://wa.me/201019098061" target="_blank" rel="noopener">كلمنا من هنا</a> · عرض الباقات (زجاجة ٣٠٠ · اتنين ٥٤٠ · تلاتة ٦٦٦ جنيه) متاح على واتساب.</p>
+    <p class="wa-alt" id="offer">تفضل تطلب على واتساب؟ <a href="https://wa.me/201019098061" target="_blank" rel="noopener">كلمنا من هنا</a> · عرض الباقات متاح على ٥٠ مل (٣٠٠ / ٥٤٠ / ٦٦٦) و١٠٠ مل (٦٠٠ / ١٠٨٠ / ١٣٣٢ جنيه).</p>
   </div>
 </section>
 
@@ -199,34 +199,44 @@ function currentPrice(){
   var o = sizeSel.options[sizeSel.selectedIndex];
   return o ? parseInt(o.dataset.price,10) : 0;
 }
-/* عرض الباقات: ١ = ٣٠٠، ٢ = ٥٤٠، ٣ = ٦٦٦، وأي عدد أكبر = مجموعات ٣ بـ ٦٦٦ والباقي ٣٠٠/٥٤٠ — على مقاس ٥٠ مل بس */
+/* عرض الباقات: ٥٠ مل ١=٣٠٠، ٢=٥٤٠، ٣=٦٦٦ · ١٠٠ مل ١=٦٠٠، ٢=١٠٨٠، ٣=١٣٣٢ — وأي عدد أكبر = مجموعات ٣ والباقي زجاجة أو زجاجتين */
 function ar(n){ return String(n).replace(/\d/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; }); }
-function isBundleSize(label){ return /50/.test(label) && !/100/.test(label) && label.indexOf('ربع') === -1; }
-function bundleTotal(q){
-  var sets = Math.floor(q/3), rem = q%3;
-  return sets*666 + (rem === 1 ? 300 : rem === 2 ? 540 : 0);
+var TIERS = { '50': [300,540,666], '100': [600,1080,1332] };
+function bundleKey(label){
+  if (label.indexOf('ربع') > -1) return null;
+  if (label.indexOf('100') > -1) return '100';
+  if (label.indexOf('50') > -1) return '50';
+  return null;
 }
-function bundleLabel(q){
+function isBundleSize(label){ return bundleKey(label) !== null; }
+function bundleTotal(q, label){
+  var t = TIERS[bundleKey(label)] || TIERS['50'];
+  var sets = Math.floor(q/3), rem = q%3;
+  return sets*t[2] + (rem === 1 ? t[0] : rem === 2 ? t[1] : 0);
+}
+function bundleLabel(q, label){
+  var t = TIERS[bundleKey(label)] || TIERS['50'];
   var sets = Math.floor(q/3), rem = q%3, parts = [];
-  if (sets === 1) parts.push('٣ زجاجات بـ ٦٦٦ جنيه');
-  else if (sets > 1) parts.push(ar(sets) + ' مجموعات × ٣ زجاجات بـ ٦٦٦ جنيه');
-  if (rem === 1) parts.push('زجاجة بـ ٣٠٠ جنيه');
-  if (rem === 2) parts.push('زجاجتين بـ ٥٤٠ جنيه');
+  if (sets === 1) parts.push('٣ زجاجات بـ ' + ar(t[2]) + ' جنيه');
+  else if (sets > 1) parts.push(ar(sets) + ' مجموعات × ٣ زجاجات بـ ' + ar(t[2]) + ' جنيه');
+  if (rem === 1) parts.push('زجاجة بـ ' + ar(t[0]) + ' جنيه');
+  if (rem === 2) parts.push('زجاجتين بـ ' + ar(t[1]) + ' جنيه');
   return 'عرض الباقات: ' + parts.join(' + ');
 }
 function orderMath(){
   var q = Math.max(1, parseInt(qtyInp.value||'1',10));
   var pr = currentPrice();
   var bundle = isBundleSize(sizeSel.value);
-  var items = bundle ? bundleTotal(q) : pr*q;
+  var items = bundle ? bundleTotal(q, sizeSel.value) : pr*q;
   var cod = document.getElementById('pay').value.indexOf('الاستلام') > -1 ? 20 : 0;
-  return {q:q, pr:pr, bundle:bundle, items:items, cod:cod, total:items+cod};
+  return {q:q, pr:pr, bundle:bundle, items:items, cod:cod, total:items+cod,
+          label: bundle ? bundleLabel(q, sizeSel.value) : ''};
 }
 function updateTotal(){
   var m = orderMath();
   totalEl.textContent = m.items ? fmt(m.total) : '—';
   var bl = document.getElementById('bundleLine');
-  if (m.bundle && m.items){ bl.style.display = 'block'; bl.textContent = bundleLabel(m.q); }
+  if (m.bundle && m.items){ bl.style.display = 'block'; bl.textContent = m.label; }
   else { bl.style.display = 'none'; bl.textContent = ''; }
   document.getElementById('codNote').style.display = m.cod ? 'block' : 'none';
 }
@@ -282,8 +292,8 @@ document.getElementById('orderForm').addEventListener('submit', function(ev){
     qty: String(Math.max(1, parseInt(qtyInp.value||'1',10))),
     price: String(m.pr),
     total: String(m.items),
-    offer: m.bundle ? bundleLabel(m.q) : '',
-    notes: ('[' + payVal + (m.cod ? ' +20 جنيه' : '') + ']' + (m.bundle ? ' [' + bundleLabel(m.q) + ']' : '') + ' ' + document.getElementById('notes').value.trim()).trim(),
+    offer: m.label,
+    notes: ('[' + payVal + (m.cod ? ' +20 جنيه' : '') + ']' + (m.label ? ' [' + m.label + ']' : '') + ' ' + document.getElementById('notes').value.trim()).trim(),
     company: document.getElementById('company').value,
     ts: document.getElementById('ts').value
   });
@@ -291,7 +301,7 @@ document.getElementById('orderForm').addEventListener('submit', function(ev){
   var waText = ['أوردر من الموقع',
     'الاسم: ' + name + ' — الموبايل: ' + phone,
     'العطر: ' + p.name + ' — ' + ar(sizeSel.value) + ' × ' + ar(m.q),
-    (m.bundle ? bundleLabel(m.q) : 'السعر: ' + fmt(m.pr) + ' للزجاجة'),
+    (m.label || 'السعر: ' + fmt(m.pr) + ' للزجاجة'),
     'الإجمالي: ' + fmt(m.total) + (m.cod ? ' (شامل ٢٠ جنيه دفع عند الاستلام)' : ''),
     'العنوان: ' + [address, city, gov].filter(function(x){ return x; }).join('، '),
     'الدفع: ' + payVal].join('\n');
