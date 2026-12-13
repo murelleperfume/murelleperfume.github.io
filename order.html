@@ -56,7 +56,8 @@
         </div>
         <div class="field" id="f-qty">
           <label for="qty">الكمية <span class="req">*</span></label>
-          <input type="number" id="qty" name="qty" min="1" max="20" value="1" required>
+          <input type="number" id="qty" name="qty" min="1" max="3" value="1" required>
+          <p class="qty-more">محتاج أكتر من ٣ زجاجات؟ <a href="https://wa.me/201019098061?text=%D8%A3%D9%86%D8%A7+%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B7%D9%84%D8%A8+%D8%A3%D9%83%D8%AA%D8%B1+%D9%85%D9%86+%D9%A3+%D8%B2%D8%AC%D8%A7%D8%AC%D8%A7%D8%AA+%D9%85%D9%86+%D8%B9%D8%B1%D8%B6+%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A7%D8%AA" target="_blank" rel="noopener">كلمنا على واتساب</a></p>
         </div>
       </div>
 
@@ -225,8 +226,17 @@ function bundleLabel(q, label){
   if (rem === 2) parts.push('زجاجتين بـ ' + ar(t[1]) + ' جنيه');
   return 'عرض الباقات: ' + parts.join(' + ');
 }
+/* سعر الزجاجة اللي بيتبعت للأوردر = إجمالي الباقة ÷ الكمية، مقرّب بحيث الضرب يرجع لنفس الإجمالي */
+function unitPrice(total, q){
+  if (!q) return 0;
+  for (var d = 2; d <= 6; d++){
+    var u = Number((total/q).toFixed(d));
+    if (Math.round(u*q*100)/100 === total) return u;
+  }
+  return Math.round((total/q)*100)/100;
+}
 function orderMath(){
-  var q = Math.max(1, parseInt(qtyInp.value||'1',10));
+  var q = Math.min(3, Math.max(1, parseInt(qtyInp.value||'1',10)));
   var pr = currentPrice();
   var bundle = isBundleSize(sizeSel.value);
   var items = bundle ? bundleTotal(q, sizeSel.value) : pr*q;
@@ -250,7 +260,7 @@ function updateTotal(){
 
 productSel.addEventListener('change', function(){ wantSize = null; fillSizes(); });
 sizeSel.addEventListener('change', updateTotal);
-qtyInp.addEventListener('input', updateTotal);
+qtyInp.addEventListener('input', function(){ if (parseInt(qtyInp.value,10) > 3) qtyInp.value = 3; updateTotal(); });
 document.getElementById('pay').addEventListener('change', updateTotal);
 
 var params = new URLSearchParams(location.search);
@@ -297,7 +307,7 @@ document.getElementById('orderForm').addEventListener('submit', function(ev){
     slug: p.slug,
     size: sizeSel.value,
     qty: String(Math.max(1, parseInt(qtyInp.value||'1',10))),
-    price: String(m.pr),
+    price: String(m.bundle ? unitPrice(m.items, m.q) : m.pr),
     total: String(m.items),
     offer: m.label,
     notes: ('[' + payVal + (m.cod ? ' +20 جنيه' : '') + ']' + (m.label ? ' [' + m.label + ']' : '') + ' ' + document.getElementById('notes').value.trim()).trim(),
