@@ -62,7 +62,7 @@
 
       <div class="total-box">
         <span class="t">الإجمالي (غير شامل الشحن)</span>
-        <span class="v" id="total">—</span>
+        <span class="v"><s id="realTotal" style="display:none"></s><span id="total">—</span></span>
         <div class="bundle-line" id="bundleLine" style="display:none"></div>
       </div>
 
@@ -232,11 +232,16 @@ function orderMath(){
   var items = bundle ? bundleTotal(q, sizeSel.value) : pr*q;
   var cod = document.getElementById('pay').value.indexOf('الاستلام') > -1 ? 20 : 0;
   return {q:q, pr:pr, bundle:bundle, items:items, cod:cod, total:items+cod,
+          real: pr*q + cod,
           label: bundle ? bundleLabel(q, sizeSel.value) : ''};
 }
 function updateTotal(){
   var m = orderMath();
   totalEl.textContent = m.items ? fmt(m.total) : '—';
+  var rt = document.getElementById('realTotal'), tb = document.querySelector('.total-box');
+  if (m.bundle && m.items && m.real > m.total){
+    rt.style.display = 'inline'; rt.textContent = fmt(m.real); tb.classList.add('has-was');
+  } else { rt.style.display = 'none'; rt.textContent = ''; tb.classList.remove('has-was'); }
   var bl = document.getElementById('bundleLine');
   if (m.bundle && m.items){ bl.style.display = 'block'; bl.textContent = m.label; }
   else { bl.style.display = 'none'; bl.textContent = ''; }

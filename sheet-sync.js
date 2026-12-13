@@ -25,6 +25,7 @@
         var slug=(r[0]||'').trim(); if(!slug) return;
         var a=(r[5]||'').trim().toLowerCase();
         map[slug]={p50:num(r[3]),p100:num(r[4]),quarter:num(r[6]),
+          o50:num(r[8]),o100:num(r[9]),slug:slug,
           ok:!(a==='لا'||a==='no'||a==='n'||a==='false'||a==='0')};
       });
       return map;
@@ -34,6 +35,15 @@
     var v = label.indexOf('100')>-1 ? row.p100 : label.indexOf('50')>-1 ? row.p50 : label.indexOf('ربع')>-1 ? row.quarter : NaN;
     return isNaN(v)?null:v;
   }
+  /* سعر العرض: من عمود سعر العرض في الشيت، ولو فاضي يرجع لسعر العرض الأساسي (٥٠ مل ٣٠٠ / ١٠٠ مل ٦٠٠) */
+  function offerFor(row,label){
+    if(row.slug==='black-afgano') return null;
+    var is100=label.indexOf('100')>-1, is50=!is100&&label.indexOf('50')>-1;
+    if(!is100&&!is50) return null;
+    var v=is100?row.o100:row.o50;
+    if(isNaN(v)) v=is100?600:300;
+    return v||null;
+  }
   function fixLink(a,price){
     var h=a.getAttribute('href')||'';
     var m=h.match(/^(.*[?&]text=)([^&]*)(.*)$/); if(!m) return;
@@ -41,7 +51,7 @@
     var n=t.replace(/(بسعر\s*)[\d٠-٩]+/, '$1'+ar(price));
     if(n!==t) a.setAttribute('href', m[1]+encodeURIComponent(n).replace(/%20/g,'+')+m[3]);
   }
-  function sizes(scope,row){
+  function sizes(scope,row,withOffer){
     var any=false;
     scope.querySelectorAll('.btn-order').forEach(function(a){
       var s=a.querySelector('.size'), p=a.querySelector('.price'); if(!s||!p) return;
@@ -51,7 +61,11 @@
         return;
       }
       var v=priceFor(row,s.textContent);
-      if(v){ p.textContent=ar(v)+' جنيه'; fixLink(a,v); }
+      if(v){
+        var off=withOffer?offerFor(row,s.textContent):null;
+        if(off && off<v){ p.innerHTML='<s>'+ar(v)+'</s> '+ar(off)+' جنيه'; fixLink(a,off); }
+        else { p.textContent=ar(v)+' جنيه'; fixLink(a,v); }
+      }
     });
   }
   function order(map){
@@ -114,12 +128,12 @@
         cards.forEach(function(c){
           var a=c.querySelector('a[href*="p/"]'); if(!a) return;
           var m=a.getAttribute('href').match(/p\/([^\/]+)\.html/); if(!m||!map[m[1]]) return;
-          sizes(c,map[m[1]]);
+          sizes(c,map[m[1]],false);
           if(!map[m[1]].ok) c.classList.add('sold-out');
         });
       } else if(/\/p\/[^\/]+\.html/.test(location.pathname)){
         var m2=location.pathname.match(/\/p\/([^\/]+)\.html/);
-        if(m2&&map[m2[1]]){ sizes(document,map[m2[1]]); buyLinks(map[m2[1]].ok); }
+        if(m2&&map[m2[1]]){ sizes(document,map[m2[1]],true); buyLinks(map[m2[1]].ok); }
       } else order(map);
     }).catch(function(){});
   }
