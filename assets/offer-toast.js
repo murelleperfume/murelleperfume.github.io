@@ -26,7 +26,10 @@
     wrap.innerHTML =
       '<button class="offer-toast-x" type="button" aria-label="إغلاق">&times;</button>' +
       '<div class="offer-toast-label">عرض الباقات</div>' +
-      '<p class="offer-toast-text">٥٠ مل من ٣٠٠ جنيه · ١٠٠ مل من ٦٠٠ جنيه، والأوفر ٣ زجاجات</p>' +
+      '<p class="offer-toast-text">' +
+        '<span class="offer-toast-line">٥٠ مل: ٣٠٠ · ٥٤٠ · ٦٦٦</span>' +
+        '<span class="offer-toast-line">١٠٠ مل: ٦٠٠ · ١٠٨٠ · ١٣٣٢</span>' +
+      '</p>' +
       '<a class="offer-toast-btn" href="' + offerHref() + '">شوف العرض</a>';
 
     wrap.querySelector('.offer-toast-x').addEventListener('click', function(){
