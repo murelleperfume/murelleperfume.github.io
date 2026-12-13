@@ -202,7 +202,9 @@ function currentPrice(){
 /* عرض الباقات: ٥٠ مل ١=٣٠٠، ٢=٥٤٠، ٣=٦٦٦ · ١٠٠ مل ١=٦٠٠، ٢=١٠٨٠، ٣=١٣٣٢ — وأي عدد أكبر = مجموعات ٣ والباقي زجاجة أو زجاجتين */
 function ar(n){ return String(n).replace(/\d/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; }); }
 var TIERS = { '50': [300,540,666], '100': [600,1080,1332] };
+var NO_BUNDLE = ['black-afgano']; /* عطور برة عرض الباقات: بسعر الزجاجة العادي */
 function bundleKey(label){
+  if (NO_BUNDLE.indexOf(productSel.value) > -1) return null;
   if (label.indexOf('ربع') > -1) return null;
   if (label.indexOf('100') > -1) return '100';
   if (label.indexOf('50') > -1) return '50';
