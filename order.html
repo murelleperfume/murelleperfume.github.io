@@ -191,7 +191,7 @@ function matchSize(want){
 function fillSizes(){
   var p = PRODUCTS.find(function(x){ return x.slug === productSel.value; }) || PRODUCTS[0];
   sizeSel.innerHTML = '';
-  p.sizes.forEach(function(s){ var o=document.createElement('option'); o.value=s.size; o.textContent=s.size + ' — ' + fmt(s.price); o.dataset.price=s.price; sizeSel.appendChild(o); });
+  p.sizes.forEach(function(s){ var o=document.createElement('option'); o.value=s.size; o.textContent=s.size + (isBundleSize(s.size) ? ' — داخل عرض الباقات' : ' — ' + fmt(s.price)); o.dataset.price=s.price; sizeSel.appendChild(o); });
   if(wantSize){ var _v = matchSize(wantSize); if(_v) sizeSel.value = _v; }
   updateTotal();
 }
