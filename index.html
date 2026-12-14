@@ -27,6 +27,7 @@
     <div class="logo"><img src="img/logo.png" alt="Murelle Perfume"> MURELLE</div>
     <nav class="top">
       <a href="#catalog">العطور</a>
+      <a href="#reels">ريلز</a>
       <a href="#shipping">الشحن والدفع</a>
       <a href="#reviews">آراء العملاء</a>
       <a href="order.html" style="color:var(--gold)">اطلب أونلاين</a>
@@ -45,21 +46,66 @@
 </div>
 
 
-<section class="hero" style="display:block;min-height:0;padding:0;background:#0a0a0a"><style>.hero::before,.hero::after{display:none!important}</style>
-  <img src="img/1-hero.webp" alt="عطر موريل بين المكونات" style="width:100%;display:block;aspect-ratio:4/3;max-height:560px;object-fit:cover;object-position:68% center">
-  <div class="container" style="padding-top:28px">
-    <h1>موريل..<br><span class="big">عطر له حكاية</span></h1>
-    <p class="sub">اختار عطرك من تشكيلتنا، واكتشف الروائح اللي تناسبك.</p>
-    <div class="cta-row">
-      <a class="btn btn-store" href="order.html">اطلب أونلاين من الموقع</a>
+<section class="hv" id="hero">
+  <div class="hv-grid">
+    <div class="hv-copy">
+      <div class="hv-top">
+        <span class="hv-eyebrow">MURELLE PERFUME</span>
+        <h1>موريل..<span class="big">عطر له حكاية</span></h1>
+      </div>
+      <div class="hv-bottom">
+        <p class="hv-sub">تلات عطور في عرض واحد، وانت تختار اللي يشبهك.</p>
+        <div class="hv-cta">
+          <a class="hv-btn" href="order.html">اطلب أونلاين</a>
+          <a class="hv-btn hv-btn-ghost" href="#catalog">شوف العطور</a>
+        </div>
+        <div class="hv-trust"><span>ثبات وفخامة</span><span>استرجاع ١٤ يوم</span><span>رد سريع على واتساب</span></div>
+      </div>
     </div>
-    <div class="trust">
-      <span>ثبات وفخامة</span>
-      <span>استرجاع ١٤ يوم</span>
-      <span>رد سريع على واتساب</span>
+    <div class="hv-media">
+      <video class="hv-video" id="hvVideo" autoplay muted loop playsinline preload="auto" poster="assets/video/murelle-teaser-poster.jpg" aria-label="فيديو موريل: الوشاح بيتشال عن تلات عطور">
+        <source src="assets/video/murelle-teaser.mp4" type="video/mp4">
+      </video>
+      <span class="hv-fade" aria-hidden="true"></span>
     </div>
   </div>
 </section>
+
+<section id="reels" class="reels-sec">
+  <div class="container">
+    <div class="sec-title">
+      <h2>ريلز موريل</h2>
+      <p>لقطات من عطورنا. اضغط على أي واحدة تتفرج عليها كبيرة.</p>
+    </div>
+    <div class="reels-row" id="reelsRow">
+      <button class="reel" type="button" data-type="video" data-src="assets/video/murelle-teaser.mp4" data-poster="assets/video/reel-teaser.jpg" aria-label="شغّل الفيديو: الوشاح بيتشال عن تلات عطور">
+        <img src="assets/video/reel-teaser.jpg" alt="تلات زجاجات موريل بعد ما اتشال الوشاح" loading="lazy" width="1080" height="1920">
+        <span class="reel-play" aria-hidden="true"></span>
+        <span class="reel-len">٠:١٤</span>
+        <span class="reel-cap">الوشاح بيتشال عن تلات عطور</span>
+      </button>
+      <button class="reel" type="button" data-type="image" data-src="assets/stories/3-story-a.jpg" aria-label="اعرض الصورة كبيرة: مستعدين للمفاجأة؟">
+        <img src="assets/stories/3-story-a.jpg" alt="مستعدين للمفاجأة؟ — صورة من موريل" loading="lazy" width="804" height="1429">
+        <span class="reel-kind">صورة</span>
+        <span class="reel-cap">مستعدين للمفاجأة؟</span>
+      </button>
+      <button class="reel" type="button" data-type="image" data-src="assets/stories/4-story-b.jpg" aria-label="اعرض الصورة كبيرة: لو تختار ٣ عطور من موريل">
+        <img src="assets/stories/4-story-b.jpg" alt="لو تختار ٣ عطور من موريل... تختار إيه؟ — صورة من موريل" loading="lazy" width="804" height="1429">
+        <span class="reel-kind">صورة</span>
+        <span class="reel-cap">لو تختار ٣ عطور من موريل؟</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<div class="reel-modal" id="reelModal" hidden role="dialog" aria-modal="true" aria-label="مشاهدة الريل">
+  <div class="reel-modal-inner">
+    <button class="reel-modal-x" id="reelClose" type="button" aria-label="إغلاق">&times;</button>
+    <video id="reelVideo" playsinline controls preload="none" hidden></video>
+    <img id="reelImage" alt="" hidden>
+  </div>
+</div>
+
 <section id="how">
   <div class="container">
     <div class="sec-title">
@@ -694,6 +740,60 @@ document.getElementById('filters').addEventListener('click', function(e) {
 <a href="order.html"><svg viewBox="0 0 24 24"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>اطلب</span></a>
 <a href="https://wa.me/201019098061" class="wa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg><span>واتساب</span></a>
 </nav>
+<script>
+/* hero teaser video: respect reduced-motion, otherwise keep it playing */
+(function(){
+  var v=document.getElementById('hvVideo');
+  if(!v) return;
+  var mq=window.matchMedia('(prefers-reduced-motion: reduce)');
+  function apply(){
+    if(mq.matches){ v.pause(); v.removeAttribute('autoplay'); }
+    else { var p=v.play(); if(p&&p.catch) p.catch(function(){}); }
+  }
+  apply();
+  if(mq.addEventListener) mq.addEventListener('change',apply);
+})();
+
+/* reels row: tap a thumbnail to view it big; video items play, image items open as a photo */
+(function(){
+  var row=document.getElementById('reelsRow'),
+      modal=document.getElementById('reelModal'),
+      vid=document.getElementById('reelVideo'),
+      img=document.getElementById('reelImage'),
+      x=document.getElementById('reelClose');
+  if(!row||!modal||!vid||!img) return;
+
+  function openReel(card){
+    var type=card.getAttribute('data-type'), src=card.getAttribute('data-src');
+    if(type==='video'){
+      img.hidden=true; img.removeAttribute('src');
+      vid.hidden=false; vid.src=src;
+      vid.setAttribute('poster', card.getAttribute('data-poster')||'');
+      var p=vid.play(); if(p&&p.catch) p.catch(function(){});
+    } else {
+      vid.pause(); vid.hidden=true; vid.removeAttribute('src');
+      var thumb=card.querySelector('img');
+      img.hidden=false; img.src=src; img.alt=thumb?thumb.alt:'';
+    }
+    modal.hidden=false;
+    document.body.style.overflow='hidden';
+  }
+  function closeReel(){
+    modal.hidden=true;
+    document.body.style.overflow='';
+    vid.pause(); vid.removeAttribute('src');
+    if(vid.load) vid.load();
+    img.removeAttribute('src'); img.hidden=true;
+  }
+  row.addEventListener('click',function(e){
+    var card=e.target.closest('.reel');
+    if(card) openReel(card);
+  });
+  x.addEventListener('click',closeReel);
+  modal.addEventListener('click',function(e){ if(e.target===modal) closeReel(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!modal.hidden) closeReel(); });
+})();
+</script>
 <script src="/sheet-sync.js"></script>
 <script src="assets/offer-toast.js" defer></script>
 </body>

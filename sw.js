@@ -1,4 +1,4 @@
-const CACHE = 'murelle-v12';
+const CACHE = 'murelle-v13';
 const SHELL = ['/', '/index.html', '/order.html', '/assets/theme.css', '/img/logo.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.all(SHELL.map(u => fetch(u, {cache: 'reload'}).then(r => r.ok ? c.put(u, r) : null)))).then(() => self.skipWaiting()));
@@ -9,6 +9,9 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
+  // never route media through the cache: range requests and the teaser video must stay out of it
+  if (req.headers.has('range')) return;
+  if (new URL(req.url).pathname.indexOf('/assets/video/') === 0) return;
   // network first (bypass HTTP cache), fall back to cache when offline
   e.respondWith(
     fetch(req, {cache: 'no-cache'}).then(res => {
