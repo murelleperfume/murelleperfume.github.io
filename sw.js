@@ -1,5 +1,5 @@
-const CACHE = 'murelle-v13';
-const SHELL = ['/', '/index.html', '/order.html', '/assets/theme.css', '/img/logo.png'];
+const CACHE = 'murelle-v14';
+const SHELL = ['/', '/index.html', '/order.html', '/order-received.html', '/assets/theme.css', '/img/logo.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.all(SHELL.map(u => fetch(u, {cache: 'reload'}).then(r => r.ok ? c.put(u, r) : null)))).then(() => self.skipWaiting()));
 });
