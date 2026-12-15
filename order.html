@@ -18,6 +18,12 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Murelle">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js')})}</script>
+<style>
+.total-box .sum{flex:0 0 100%;margin-top:10px;padding-top:9px;border-top:1px dashed var(--line);font-size:11.5px;color:var(--ink-2);text-align:start}
+.total-box .sum-row{display:flex;justify-content:space-between;gap:10px;line-height:1.9}
+.total-box .sum-row b{font-weight:600;white-space:nowrap}
+.total-box .sum-note{line-height:1.9;color:var(--muted)}
+</style>
 </head>
 <body>
 <div class="topbar"><a href="index.html">عرض الباقات &middot; ٥٠ مل ٣٠٠/٥٤٠/٦٦٦ &middot; ١٠٠ مل ٦٠٠/١٠٨٠/١٣٣٢ جنيه</a></div>
@@ -43,16 +49,59 @@
       <p>املأ بياناتك وهنوصلك على رقمك لتأكيد الأوردر. الدفع عند الاستلام أو تحويل إنستا باي / فودافون كاش.</p>
     </div>
 
-    <form id="orderForm" class="card" novalidate>
+    <form id="orderForm" class="card" method="post" action="https://script.google.com/macros/s/AKfycbzrO1Z59eNWMAhF1Q54x41pNLnFffnCf4UgqhUVOF9h2AMTUJpI6XhJsnJ9G6iwUsw/exec" novalidate>
       <div class="field" id="f-product">
         <label for="product">العطر <span class="req">*</span></label>
-        <select id="product" name="product" required></select>
+        <select id="product" name="product" required>
+            <option value="212-vip">وعيد</option>
+            <option value="althair">بأس</option>
+            <option value="ameer-al-oud">صولة</option>
+            <option value="baccarat-rouge-540">رعشة</option>
+            <option value="bianco-latte">عبير</option>
+            <option value="black-afgano">غموض</option>
+            <option value="burberry-her">ضباب</option>
+            <option value="dii">Dii</option>
+            <option value="dior-homme-parfum">جلال</option>
+            <option value="diva">ديڤا</option>
+            <option value="elie-saab">جاذبية</option>
+            <option value="flame-of-tropics">اشتعال</option>
+            <option value="good-girl">شغب</option>
+            <option value="gucci-rush">زحف</option>
+            <option value="invictus">ثورة</option>
+            <option value="lapidus">لظى</option>
+            <option value="drakkar">هيمنة</option>
+            <option value="la-vie-est-belle">لمعة</option>
+            <option value="le-male-elixir">إغواء</option>
+            <option value="libre">طليقة</option>
+            <option value="megamare">مدّ</option>
+            <option value="mid-g">Mid - G</option>
+            <option value="midnight-rose">غجرية</option>
+            <option value="murelle-men">موريل مان</option>
+            <option value="murelle-sport">Murelle Sport</option>
+            <option value="murelle-vip">Murelle VIP</option>
+            <option value="musk-abyad">مسك أبيض</option>
+            <option value="musk-roman">مسك رمان</option>
+            <option value="musk-sabaya">مسك صبايا</option>
+            <option value="musk-tahara">مسك الطهارة</option>
+            <option value="ombre-nomade">عتمة</option>
+            <option value="one-million">غلبة</option>
+            <option value="spiced-frost">Spiced Frost</option>
+            <option value="stronger-with-you">قبضة</option>
+            <option value="suv">ثوران</option>
+            <option value="swye">ارتعاش</option>
+            <option value="velvet-cask">مخمل</option>
+            <option value="versace-bright-crystal">غلالة</option>
+            <option value="violia">Violia</option>
+        </select>
       </div>
 
       <div class="row2">
         <div class="field" id="f-size">
           <label for="size">المقاس <span class="req">*</span></label>
-          <select id="size" name="size" required></select>
+          <select id="size" name="size" required>
+            <option value="100 مل" data-price="700">100 مل — داخل عرض الباقات</option>
+            <option value="50 مل" data-price="350">50 مل — داخل عرض الباقات</option>
+        </select>
         </div>
         <div class="field" id="f-qty">
           <label for="qty">الكمية <span class="req">*</span></label>
@@ -62,9 +111,10 @@
       </div>
 
       <div class="total-box">
-        <span class="t">الإجمالي (غير شامل الشحن)</span>
+        <span class="t" id="totalLabel">الإجمالي</span>
         <span class="v"><s id="realTotal" style="display:none"></s><span id="total">—</span></span>
         <div class="bundle-line" id="bundleLine" style="display:none"></div>
+        <div class="sum" id="sumLine"></div>
       </div>
 
       <div class="field" id="f-name">
@@ -75,9 +125,9 @@
 
       <div class="field" id="f-phone">
         <label for="phone">رقم الموبايل <span class="req">*</span></label>
-        <input type="tel" id="phone" name="phone" inputmode="numeric" autocomplete="tel" placeholder="01xxxxxxxxx" required>
-        <div class="hint">هنتواصل معاك على الرقم ده لتأكيد الأوردر.</div>
-        <div class="err">اكتب رقم موبايل مصري صحيح (11 رقم ويبدأ بـ 01).</div>
+        <input type="tel" id="phone" name="phone" inputmode="tel" autocomplete="tel" placeholder="مثال: 01012345678 أو +971501234567" maxlength="20" required>
+        <div class="hint">هنتواصل معاك على الرقم ده لتأكيد الأوردر. أي رقم من ٧ لـ ١٥ رقم، وممكن تكتب كود الدولة.</div>
+        <div class="err">اكتب رقم موبايل صحيح (من ٧ لـ ١٥ رقم).</div>
       </div>
 
       <div class="row2">
@@ -85,6 +135,33 @@
           <label for="gov">المحافظة <span class="req">*</span></label>
           <select id="gov" name="gov" required>
             <option value="">اختار المحافظة</option>
+            <option value="الغربية">الغربية</option>
+            <option value="القاهرة">القاهرة</option>
+            <option value="الجيزة">الجيزة</option>
+            <option value="الإسكندرية">الإسكندرية</option>
+            <option value="الدقهلية">الدقهلية</option>
+            <option value="الشرقية">الشرقية</option>
+            <option value="القليوبية">القليوبية</option>
+            <option value="المنوفية">المنوفية</option>
+            <option value="البحيرة">البحيرة</option>
+            <option value="كفر الشيخ">كفر الشيخ</option>
+            <option value="دمياط">دمياط</option>
+            <option value="بورسعيد">بورسعيد</option>
+            <option value="الإسماعيلية">الإسماعيلية</option>
+            <option value="السويس">السويس</option>
+            <option value="الفيوم">الفيوم</option>
+            <option value="بني سويف">بني سويف</option>
+            <option value="المنيا">المنيا</option>
+            <option value="أسيوط">أسيوط</option>
+            <option value="سوهاج">سوهاج</option>
+            <option value="قنا">قنا</option>
+            <option value="الأقصر">الأقصر</option>
+            <option value="أسوان">أسوان</option>
+            <option value="البحر الأحمر">البحر الأحمر</option>
+            <option value="مطروح">مطروح</option>
+            <option value="شمال سيناء">شمال سيناء</option>
+            <option value="جنوب سيناء">جنوب سيناء</option>
+            <option value="الوادي الجديد">الوادي الجديد</option>
           </select>
           <div class="err">اختار محافظتك.</div>
         </div>
@@ -103,11 +180,10 @@
       <div class="field" id="f-pay">
         <label for="pay">طريقة الدفع</label>
         <select id="pay" name="pay">
-          <option value="">اختار طريقة الدفع</option>
-          <option value="الدفع عند الاستلام">الدفع عند الاستلام (+٢٠ جنيه)</option>
-          <option value="تحويل إنستا باي / فودافون كاش">تحويل إنستا باي / فودافون كاش</option>
+          <option value="الدفع عند الاستلام" selected>الدفع عند الاستلام (رسوم تحصيل ٢٠ جنيه)</option>
+          <option value="تحويل إنستا باي / فودافون كاش">تحويل إنستا باي / فودافون كاش (بدون رسوم)</option>
         </select>
-        <div id="codNote" style="display:none;margin-top:8px;font-size:.9rem;opacity:.85">الدفع عند الاستلام بيزيد ٢٠ جنيه على الأوردر. التحويل بإنستا باي أو فودافون كاش من غير الزيادة دي.</div>
+        <div id="codNote" style="display:none;margin-top:8px;font-size:.9rem;opacity:.85">رسوم التحصيل للدفع عند الاستلام ٢٠ جنيه، ظاهرة في سطر الشحن جوه الإجمالي فوق. التحويل بإنستا باي أو فودافون كاش من غير الرسوم دي.</div>
       </div>
 
       <div class="field">
@@ -120,7 +196,7 @@
       </div>
       <input type="hidden" id="ts" name="ts" value="">
 
-      <div class="ship-note" id="shipNote">طنطا: شحن ٣٠ جنيه وتوصيل نفس اليوم · باقي المحافظات: ٢–٥ أيام عمل · تأكيد الأوردر بيكون بالتواصل معاك الأول.</div>
+      <div class="ship-note" id="shipNote">طنطا: شحن ٣٠ جنيه وتوصيل نفس اليوم · باقي المحافظات: شحن ٩٠ جنيه، والتوصيل من ٢ لـ ٥ أيام عمل · الدفع عند الاستلام بيضيف ٢٠ جنيه رسوم تحصيل على الشحن · تأكيد الأوردر بيكون بالتواصل معاك الأول.</div>
 
       <div class="fail" id="failBox">حصلت مشكلة أثناء إرسال الأوردر. جرب تاني، أو اطلب على واتساب.</div>
 
@@ -129,20 +205,13 @@
 
     <div class="card" id="payInfo" style="margin-top:16px;text-align:center;padding:20px">
       <h2 style="font-size:1.1rem;margin:0 0 8px">الدفع بالتحويل</h2>
-      <p style="margin:0 0 8px;font-size:.9rem">الدفع عند الاستلام بيزيد ٢٠ جنيه، والتحويل من غير زيادة.</p>
+      <p style="margin:0 0 8px;font-size:.9rem">الدفع عند الاستلام بيضيف ٢٠ جنيه رسوم تحصيل (داخلة في سطر الشحن فوق)، والتحويل من غير زيادة.</p>
       <p style="margin:0 0 4px">إنستا باي:</p>
       <p dir="ltr" style="margin:0 0 12px;font-weight:600;user-select:all">mohamedibrahim1962002@instapay</p>
       <p style="margin:0 0 4px">فودافون كاش:</p>
       <p dir="ltr" style="margin:0 0 12px;font-weight:600;user-select:all">01019098061</p>
       <a class="btn btn-gold" href="https://ipn.eg/S/mohamedibrahim1962002/instapay/5kCvHG" target="_blank" rel="noopener">ادفع بإنستا باي</a>
       <p style="margin:12px 0 0;font-size:.9rem">بعد التحويل ابعت سكرين التحويل على <a href="https://wa.me/201019098061?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%AD%D9%88%D9%84%D8%AA%20%D8%B9%D9%84%D9%89%20%D8%A5%D9%86%D8%B3%D8%AA%D8%A7%20%D8%A8%D8%A7%D9%8A%20%D9%88%D8%A8%D8%A8%D8%B9%D8%AA%20%D8%B3%D9%83%D8%B1%D9%8A%D9%86%20%D8%A7%D9%84%D8%AA%D8%AD%D9%88%D9%8A%D9%84" target="_blank" rel="noopener">واتساب 01019098061</a> مع اسمك ونوع العطر.</p>
-    </div>
-
-    <div class="success" id="successBox">
-      <h2>تم استلام أوردرك ✓</h2>
-      <p>شكراً ليك! هنتواصل معاك على رقمك في أقرب وقت لتأكيد الأوردر وتفاصيل الشحن.</p>
-      <a class="btn btn-gold" id="successWa" href="https://wa.me/201019098061" target="_blank" rel="noopener" style="margin-bottom:10px">ابعت الأوردر على واتساب</a>
-      <a class="btn btn-store" href="index.html#catalog">شوف باقي العطور</a>
     </div>
 
     <p class="wa-alt" id="offer">تفضل تطلب على واتساب؟ <a href="https://wa.me/201019098061" target="_blank" rel="noopener">كلمنا من هنا</a> · عرض الباقات متاح على ٥٠ مل (٣٠٠ / ٥٤٠ / ٦٦٦) و١٠٠ مل (٦٠٠ / ١٠٨٠ / ١٣٣٢ جنيه).</p>
@@ -171,9 +240,6 @@ var qtyInp = document.getElementById('qty');
 var totalEl = document.getElementById('total');
 var govSel = document.getElementById('gov');
 
-GOVS.forEach(function(g){ var o=document.createElement('option'); o.value=g; o.textContent=g; govSel.appendChild(o); });
-
-PRODUCTS.forEach(function(p){ var o=document.createElement('option'); o.value=p.slug; o.textContent=p.name; productSel.appendChild(o); });
 
 function fmt(n){ return n.toLocaleString('ar-EG') + ' جنيه'; }
 
@@ -235,20 +301,41 @@ function unitPrice(total, q){
   }
   return Math.round((total/q)*100)/100;
 }
+var COD_FEE = 20, SHIP_TANTA = 30, SHIP_OTHER = 90;
+function shipFor(gov){ if (!gov) return null; return gov === 'الغربية' ? SHIP_TANTA : SHIP_OTHER; }
 function orderMath(){
   var q = Math.min(3, Math.max(1, parseInt(qtyInp.value||'1',10)));
   var pr = currentPrice();
   var bundle = isBundleSize(sizeSel.value);
   var items = bundle ? bundleTotal(q, sizeSel.value) : pr*q;
-  var cod = document.getElementById('pay').value.indexOf('الاستلام') > -1 ? 20 : 0;
-  return {q:q, pr:pr, bundle:bundle, items:items, cod:cod, total:items+cod,
-          real: pr*q + cod,
+  var payVal = document.getElementById('pay').value;
+  var cod = payVal.indexOf('الاستلام') > -1 ? COD_FEE : 0;
+  var ship = shipFor(govSel.value);
+  var extras = (ship || 0) + (items ? cod : 0);
+  return {q:q, pr:pr, bundle:bundle, items:items, cod:cod, ship:ship,
+          total: items + extras, real: pr*q + extras,
           label: bundle ? bundleLabel(q, sizeSel.value) : ''};
 }
 function updateTotal(){
   var m = orderMath();
-  totalEl.textContent = m.items ? fmt(m.total) : '—';
+  var sum = document.getElementById('sumLine');
+  var label = document.getElementById('totalLabel');
   var rt = document.getElementById('realTotal'), tb = document.querySelector('.total-box');
+  if (!m.items){
+    totalEl.textContent = '—'; sum.innerHTML = ''; label.textContent = 'الإجمالي';
+  } else {
+    totalEl.textContent = fmt(m.total);
+    label.textContent = m.ship == null ? 'الإجمالي (بدون الشحن)' : 'الإجمالي المطلوب دفعه';
+    var rows = ['<div class="sum-row"><span>سعر العطر</span><b>' + fmt(m.items) + '</b></div>'];
+    if (m.ship == null){
+      if (m.cod) rows.push('<div class="sum-row"><span>رسوم الدفع عند الاستلام</span><b>' + fmt(m.cod) + '</b></div>');
+      rows.push('<div class="sum-note">الشحن بيتحدد بعد ما تختار المحافظة: ٣٠ جنيه طنطا · ٩٠ جنيه باقي المحافظات</div>');
+    } else {
+      rows.push('<div class="sum-row"><span>الشحن (' + (m.ship === SHIP_TANTA ? 'طنطا' : 'باقي المحافظات') + ')</span><b>' + fmt(m.ship) + '</b></div>');
+      if (m.cod) rows.push('<div class="sum-row"><span>رسوم الدفع عند الاستلام</span><b>' + fmt(m.cod) + '</b></div>');
+    }
+    sum.innerHTML = rows.join('');
+  }
   if (m.bundle && m.items && m.real > m.total){
     rt.style.display = 'inline'; rt.textContent = fmt(m.real); tb.classList.add('has-was');
   } else { rt.style.display = 'none'; rt.textContent = ''; tb.classList.remove('has-was'); }
@@ -257,11 +344,11 @@ function updateTotal(){
   else { bl.style.display = 'none'; bl.textContent = ''; }
   document.getElementById('codNote').style.display = m.cod ? 'block' : 'none';
 }
-
 productSel.addEventListener('change', function(){ wantSize = null; fillSizes(); });
 sizeSel.addEventListener('change', updateTotal);
 qtyInp.addEventListener('input', function(){ if (parseInt(qtyInp.value,10) > 3) qtyInp.value = 3; updateTotal(); });
 document.getElementById('pay').addEventListener('change', updateTotal);
+govSel.addEventListener('change', updateTotal);
 
 var params = new URLSearchParams(location.search);
 if (params.get('p') && PRODUCTS.some(function(x){ return x.slug === params.get('p'); })) {
@@ -275,24 +362,37 @@ function digits(s){ return s.replace(/[٠-٩]/g, function(c){ return '٠١٢٣٤
 
 function setInvalid(id, bad){ document.getElementById(id).classList.toggle('invalid', bad); return !bad; }
 
-document.getElementById('orderForm').addEventListener('submit', function(ev){
+function makeRef(ts){
+  var d = new Date(ts), p2 = function(n){ return ('0' + n).slice(-2); };
+  return 'MR-' + String(d.getFullYear()).slice(2) + p2(d.getMonth()+1) + p2(d.getDate()) + '-' + p2(d.getHours()) + p2(d.getMinutes()) + '-' + String(ts).slice(-3);
+}
+var orderFormEl = document.getElementById('orderForm');
+orderFormEl.setAttribute('action', SCRIPT_URL);
+orderFormEl.addEventListener('submit', function(ev){
   ev.preventDefault();
   var name = document.getElementById('name').value.trim();
   var phone = digits(document.getElementById('phone').value);
   var gov = govSel.value;
   var address = document.getElementById('address').value.trim();
+  var payVal = document.getElementById('pay').value;
   var ok = true;
   ok = setInvalid('f-name', name.length < 2) && ok;
-  ok = setInvalid('f-phone', !/^01\d{9}$/.test(phone)) && ok;
+  ok = setInvalid('f-phone', !/^\d{7,15}$/.test(phone)) && ok;
   ok = setInvalid('f-gov', !gov) && ok;
-  ok = setInvalid('f-address', address.length < 8) && ok;
-  ok = setInvalid('f-pay', !document.getElementById('pay').value) && ok;
-  if (!ok) return;
+  ok = setInvalid('f-address', address.length < 5) && ok;
+  ok = setInvalid('f-pay', !payVal) && ok;
+  if (!ok){
+    var bad = document.querySelector('.field.invalid input, .field.invalid select, .field.invalid textarea');
+    if (bad && bad.focus) bad.focus();
+    return;
+  }
 
   var p = PRODUCTS.find(function(x){ return x.slug === productSel.value; });
   var m = orderMath();
-  var payVal = document.getElementById('pay').value;
   var city = document.getElementById('city').value.trim();
+  var notesText = document.getElementById('notes').value.trim();
+  var ts = Number(document.getElementById('ts').value || Date.now());
+  var ref = makeRef(ts);
   var btn = document.getElementById('submitBtn');
   btn.disabled = true; btn.textContent = 'جاري الإرسال...';
   document.getElementById('failBox').style.display = 'none';
@@ -301,35 +401,28 @@ document.getElementById('orderForm').addEventListener('submit', function(ev){
     name: name,
     phone: phone,
     gov: gov,
-    city: document.getElementById('city').value.trim(),
+    city: city,
     address: address,
     product: p.name,
     slug: p.slug,
     size: sizeSel.value,
-    qty: String(Math.max(1, parseInt(qtyInp.value||'1',10))),
+    qty: String(m.q),
     price: String(m.bundle ? unitPrice(m.items, m.q) : m.pr),
     total: String(m.items),
     offer: m.label,
-    notes: ('[' + payVal + (m.cod ? ' +20 جنيه' : '') + ']' + (m.label ? ' [' + m.label + ']' : '') + ' ' + document.getElementById('notes').value.trim()).trim(),
+    notes: ('[' + payVal + (m.cod ? ' +20 جنيه' : '') + ']' + (m.label ? ' [' + m.label + ']' : '') + ' ' + notesText).trim() + ' · رقم الأوردر ' + ref,
     company: document.getElementById('company').value,
     ts: document.getElementById('ts').value
   });
 
-  var waText = ['أوردر من الموقع',
-    'الاسم: ' + name + ' — الموبايل: ' + phone,
-    'العطر: ' + p.name + ' — ' + ar(sizeSel.value) + ' × ' + ar(m.q),
-    (m.label || 'السعر: ' + fmt(m.pr) + ' للزجاجة'),
-    'الإجمالي: ' + fmt(m.total) + (m.cod ? ' (شامل ٢٠ جنيه دفع عند الاستلام)' : ''),
-    'العنوان: ' + [address, city, gov].filter(function(x){ return x; }).join('، '),
-    'الدفع: ' + payVal].join('\n');
-  document.getElementById('successWa').href = 'https://wa.me/201019098061?text=' + encodeURIComponent(waText);
+  var receipt = new URLSearchParams({
+    ref: ref, name: name, product: p.name, size: sizeSel.value, qty: String(m.q),
+    items: String(m.items), pay: payVal, gov: gov, city: city,
+    ship: String(m.ship || 0), fee: String(m.cod || 0), tot: String(m.total)
+  });
 
   fetch(SCRIPT_URL, { method:'POST', mode:'no-cors', body: body })
-    .then(function(){
-      document.getElementById('orderForm').style.display = 'none';
-      document.getElementById('successBox').style.display = 'block';
-      window.scrollTo({top:0, behavior:'smooth'});
-    })
+    .then(function(){ location.href = 'order-received.html?' + receipt.toString(); })
     .catch(function(){
       document.getElementById('failBox').style.display = 'block';
       btn.disabled = false; btn.textContent = 'تأكيد الأوردر';
