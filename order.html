@@ -125,9 +125,9 @@
 
       <div class="field" id="f-phone">
         <label for="phone">رقم الموبايل <span class="req">*</span></label>
-        <input type="tel" id="phone" name="phone" inputmode="tel" autocomplete="tel" placeholder="مثال: 01012345678 أو +971501234567" maxlength="20" required>
-        <div class="hint">هنتواصل معاك على الرقم ده لتأكيد الأوردر. أي رقم من ٧ لـ ١٥ رقم، وممكن تكتب كود الدولة.</div>
-        <div class="err">اكتب رقم موبايل صحيح (من ٧ لـ ١٥ رقم).</div>
+        <input type="tel" id="phone" name="phone" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" maxlength="20" required>
+        <div class="hint">رقم موبايل مصري هنكلمك عليه لتأكيد الأوردر (١١ رقم بيبدأ بـ 01). لو كتبته بكود الدولة +20 أو 0020 بنحوّله لوحده.</div>
+        <div class="err">اكتب رقم موبايل مصري صحيح (١١ رقم ويبدأ بـ 010 أو 011 أو 012 أو 015).</div>
       </div>
 
       <div class="row2">
@@ -135,6 +135,7 @@
           <label for="gov">المحافظة <span class="req">*</span></label>
           <select id="gov" name="gov" required>
             <option value="">اختار المحافظة</option>
+            <option value="طنطا">طنطا (شحن ٣٠ جنيه — نفس اليوم)</option>
             <option value="الغربية">الغربية</option>
             <option value="القاهرة">القاهرة</option>
             <option value="الجيزة">الجيزة</option>
@@ -196,7 +197,7 @@
       </div>
       <input type="hidden" id="ts" name="ts" value="">
 
-      <div class="ship-note" id="shipNote">طنطا: شحن ٣٠ جنيه وتوصيل نفس اليوم · باقي المحافظات: شحن ٩٠ جنيه، والتوصيل من ٢ لـ ٥ أيام عمل · الدفع عند الاستلام بيضيف ٢٠ جنيه رسوم تحصيل على الشحن · تأكيد الأوردر بيكون بالتواصل معاك الأول.</div>
+      <div class="ship-note" id="shipNote">طنطا (المدينة): شحن ٣٠ جنيه وتوصيل نفس اليوم · باقي المحافظات ومنها باقي مدن الغربية: شحن ٩٠ جنيه، والتوصيل من ٢ لـ ٥ أيام عمل · الدفع عند الاستلام بيضيف ٢٠ جنيه رسوم تحصيل على الشحن · تأكيد الأوردر بيكون بالتواصل معاك الأول.</div>
 
       <div class="fail" id="failBox">حصلت مشكلة أثناء إرسال الأوردر. جرب تاني، أو اطلب على واتساب.</div>
 
@@ -232,7 +233,7 @@
 <script>
 var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzrO1Z59eNWMAhF1Q54x41pNLnFffnCf4UgqhUVOF9h2AMTUJpI6XhJsnJ9G6iwUsw/exec';
 var PRODUCTS = [{"slug": "212-vip", "name": "وعيد", "sizes": [{"size": "100 مل", "price": 700}, {"size": "50 مل", "price": 350}]}, {"slug": "althair", "name": "بأس", "sizes": [{"size": "100 مل", "price": 740}, {"size": "50 مل", "price": 370}]}, {"slug": "ameer-al-oud", "name": "صولة", "sizes": [{"size": "100 مل", "price": 700}, {"size": "50 مل", "price": 350}]}, {"slug": "baccarat-rouge-540", "name": "رعشة", "sizes": [{"size": "100 مل", "price": 700}, {"size": "50 مل", "price": 350}]}, {"slug": "bianco-latte", "name": "عبير", "sizes": [{"size": "100 مل", "price": 700}, {"size": "50 مل", "price": 350}]}, {"slug": "black-afgano", "name": "غموض", "sizes": [{"size": "100 مل", "price": 900}, {"size": "50 مل", "price": 450}]}, {"slug": "burberry-her", "name": "ضباب", "sizes": [{"size": "100 مل", "price": 700}, {"size": "50 مل", "price": 350}]}, {"slug": "dii", "name": "Dii", "sizes": [{"size": "100 مل", "price": 700}, {"size": "50 مل", "price": 350}]}, {"slug": "dior-homme-parfum", "name": "جلال", "sizes": [{"size": "100 مل", "price": 700}, {"size": "50 مل", "price": 350}]}, {"slug": "diva", "name": "ديڤا", "sizes": [{"size": "100 مل", "price": 700}, {"size": "50 مل", "price": 350}]}, {"slug": "elie-saab", "name": "جاذبية", "sizes": [{"size": "100 مل", "price": 700}, {"size": "50 مل", "price": 350}]}, {"slug": "flame-of-tropics", "name": "اشتعال", "sizes": [{"size": "100 مل", "price": 700}, {"size": "50 مل", "price": 350}]}, {"slug": "good-girl", "name": "شغب", "sizes": [{"size": "100 مل", "price": 640}, {"size": "50 مل", "price": 320}]}, {"slug": "gucci-rush", "name": "زحف", "sizes": [{"size": "100 مل", "price": 700}, {"size": "50 مل", "price": 350}]}, {"slug": "invictus", "name": "ثورة", "sizes": [{"size": "100 مل", "price": 700}, {"size": "50 مل", "price": 350}]}, {"slug": "lapidus", "name": "لظى", "sizes": [{"size": "100 مل", "price": 640}, {"size": "50 مل", "price": 320}]}, {"slug": "drakkar", "name": "هيمنة", "sizes": [{"size": "100 مل", "price": 640}, {"size": "50 مل", "price": 320}]}, {"slug": "la-vie-est-belle", "name": "لمعة", "sizes": [{"size": "100 مل", "price": 700}, {"size": "50 مل", "price": 350}]}, {"slug": "le-male-elixir", "name": "إغواء", "sizes": [{"size": "100 مل", "price": 740}, {"size": "50 مل", "price": 370}]}, {"slug": "libre", "name": "طليقة", "sizes": [{"size": "100 مل", "price": 700}, {"size": "50 مل", "price": 350}]}, {"slug": "megamare", "name": "مدّ", "sizes": [{"size": "100 مل", "price": 740}, {"size": "50 مل", "price": 370}]}, {"slug": "mid-g", "name": "Mid - G", "sizes": [{"size": "100 مل", "price": 700}, {"size": "50 مل", "price": 350}]}, {"slug": "midnight-rose", "name": "غجرية", "sizes": [{"size": "100 مل", "price": 700}, {"size": "50 مل", "price": 350}]}, {"slug": "murelle-men", "name": "موريل مان", "sizes": [{"size": "100 مل", "price": 700}, {"size": "50 مل", "price": 350}]}, {"slug": "murelle-sport", "name": "Murelle Sport", "sizes": [{"size": "100 مل", "price": 700}, {"size": "50 مل", "price": 350}]}, {"slug": "murelle-vip", "name": "Murelle VIP", "sizes": [{"size": "100 مل", "price": 740}, {"size": "50 مل", "price": 370}]}, {"slug": "musk-abyad", "name": "مسك أبيض", "sizes": [{"size": "ربع تولة", "price": 50}, {"size": "زجاجة 50 مل", "price": 320}]}, {"slug": "musk-roman", "name": "مسك رمان", "sizes": [{"size": "ربع تولة", "price": 50}, {"size": "زجاجة 50 مل", "price": 320}]}, {"slug": "musk-sabaya", "name": "مسك صبايا", "sizes": [{"size": "ربع تولة", "price": 50}, {"size": "زجاجة 50 مل", "price": 320}]}, {"slug": "musk-tahara", "name": "مسك الطهارة", "sizes": [{"size": "ربع تولة", "price": 50}, {"size": "زجاجة 50 مل", "price": 320}]}, {"slug": "ombre-nomade", "name": "عتمة", "sizes": [{"size": "50 مل", "price": 370}, {"size": "100 مل", "price": 740}]}, {"slug": "one-million", "name": "غلبة", "sizes": [{"size": "100 مل", "price": 700}, {"size": "50 مل", "price": 350}]}, {"slug": "spiced-frost", "name": "Spiced Frost", "sizes": [{"size": "100 مل", "price": 700}, {"size": "50 مل", "price": 350}]}, {"slug": "stronger-with-you", "name": "قبضة", "sizes": [{"size": "50 مل", "price": 400}, {"size": "100 مل", "price": 800}]}, {"slug": "suv", "name": "ثوران", "sizes": [{"size": "100 مل", "price": 700}, {"size": "50 مل", "price": 350}]}, {"slug": "swye", "name": "ارتعاش", "sizes": [{"size": "100 مل", "price": 700}, {"size": "50 مل", "price": 350}]}, {"slug": "velvet-cask", "name": "مخمل", "sizes": [{"size": "100 مل", "price": 740}, {"size": "50 مل", "price": 370}]}, {"slug": "versace-bright-crystal", "name": "غلالة", "sizes": [{"size": "100 مل", "price": 700}, {"size": "50 مل", "price": 350}]}, {"slug": "violia", "name": "Violia", "sizes": [{"size": "100 مل", "price": 700}, {"size": "50 مل", "price": 350}]}];
-var GOVS = ['الغربية','القاهرة','الجيزة','الإسكندرية','الدقهلية','الشرقية','القليوبية','المنوفية','البحيرة','كفر الشيخ','دمياط','بورسعيد','الإسماعيلية','السويس','الفيوم','بني سويف','المنيا','أسيوط','سوهاج','قنا','الأقصر','أسوان','البحر الأحمر','مطروح','شمال سيناء','جنوب سيناء','الوادي الجديد'];
+var GOVS = ['طنطا','الغربية','القاهرة','الجيزة','الإسكندرية','الدقهلية','الشرقية','القليوبية','المنوفية','البحيرة','كفر الشيخ','دمياط','بورسعيد','الإسماعيلية','السويس','الفيوم','بني سويف','المنيا','أسيوط','سوهاج','قنا','الأقصر','أسوان','البحر الأحمر','مطروح','شمال سيناء','جنوب سيناء','الوادي الجديد'];
 
 var productSel = document.getElementById('product');
 var sizeSel = document.getElementById('size');
@@ -302,7 +303,8 @@ function unitPrice(total, q){
   return Math.round((total/q)*100)/100;
 }
 var COD_FEE = 20, SHIP_TANTA = 30, SHIP_OTHER = 90;
-function shipFor(gov){ if (!gov) return null; return gov === 'الغربية' ? SHIP_TANTA : SHIP_OTHER; }
+function isTanta(gov){ return gov === 'طنطا'; }
+function shipFor(gov){ if (!gov) return null; return isTanta(gov) ? SHIP_TANTA : SHIP_OTHER; }
 function orderMath(){
   var q = Math.min(3, Math.max(1, parseInt(qtyInp.value||'1',10)));
   var pr = currentPrice();
@@ -331,7 +333,7 @@ function updateTotal(){
       if (m.cod) rows.push('<div class="sum-row"><span>رسوم الدفع عند الاستلام</span><b>' + fmt(m.cod) + '</b></div>');
       rows.push('<div class="sum-note">الشحن بيتحدد بعد ما تختار المحافظة: ٣٠ جنيه طنطا · ٩٠ جنيه باقي المحافظات</div>');
     } else {
-      rows.push('<div class="sum-row"><span>الشحن (' + (m.ship === SHIP_TANTA ? 'طنطا' : 'باقي المحافظات') + ')</span><b>' + fmt(m.ship) + '</b></div>');
+      rows.push('<div class="sum-row"><span>الشحن (' + (isTanta(govSel.value) ? 'طنطا' : 'باقي المحافظات') + ')</span><b>' + fmt(m.ship) + '</b></div>');
       if (m.cod) rows.push('<div class="sum-row"><span>رسوم الدفع عند الاستلام</span><b>' + fmt(m.cod) + '</b></div>');
     }
     sum.innerHTML = rows.join('');
@@ -356,9 +358,20 @@ if (params.get('p') && PRODUCTS.some(function(x){ return x.slug === params.get('
   wantSize = params.get('s') || null;
 }
 fillSizes();
-document.getElementById('ts').value = String(Date.now());
+var LOADED_AT = Date.now();
+document.getElementById('ts').value = String(LOADED_AT - 5000); /* ٥ ثواني احتياطي لو ساعة الموبايل مقدّمة عن جوجل */
 
 function digits(s){ return s.replace(/[٠-٩]/g, function(c){ return '٠١٢٣٤٥٦٧٨٩'.indexOf(c); }).replace(/\D/g,''); }
+/* موبايل مصري: 01 + 10 أرقام. +20 و 0020 بيتحولوا للصيغة المحلية */
+function egMobile(s){
+  var d = digits(s);
+  if (d.indexOf('0020') === 0) d = d.slice(4);
+  else if (d.indexOf('20') === 0 && d.length === 12) d = d.slice(2);
+  if (d.charAt(0) !== '0') d = '0' + d;
+  return d;
+}
+var EG_MOBILE = /^01[0125]\d{8}$/;
+document.getElementById('phone').addEventListener('blur', function(){ var v = egMobile(this.value); if (EG_MOBILE.test(v)) this.value = v; });
 
 function setInvalid(id, bad){ document.getElementById(id).classList.toggle('invalid', bad); return !bad; }
 
@@ -371,15 +384,15 @@ orderFormEl.setAttribute('action', SCRIPT_URL);
 orderFormEl.addEventListener('submit', function(ev){
   ev.preventDefault();
   var name = document.getElementById('name').value.trim();
-  var phone = digits(document.getElementById('phone').value);
+  var phone = egMobile(document.getElementById('phone').value);
   var gov = govSel.value;
   var address = document.getElementById('address').value.trim();
   var payVal = document.getElementById('pay').value;
   var ok = true;
   ok = setInvalid('f-name', name.length < 2) && ok;
-  ok = setInvalid('f-phone', !/^\d{7,15}$/.test(phone)) && ok;
+  ok = setInvalid('f-phone', !EG_MOBILE.test(phone)) && ok;
   ok = setInvalid('f-gov', !gov) && ok;
-  ok = setInvalid('f-address', address.length < 5) && ok;
+  ok = setInvalid('f-address', address.length < 8) && ok;
   ok = setInvalid('f-pay', !payVal) && ok;
   if (!ok){
     var bad = document.querySelector('.field.invalid input, .field.invalid select, .field.invalid textarea');
@@ -416,17 +429,43 @@ orderFormEl.addEventListener('submit', function(ev){
   });
 
   var receipt = new URLSearchParams({
-    ref: ref, name: name, product: p.name, size: sizeSel.value, qty: String(m.q),
+    ref: ref, name: name, product: p.name, slug: p.slug, size: sizeSel.value, qty: String(m.q),
     items: String(m.items), pay: payVal, gov: gov, city: city,
     ship: String(m.ship || 0), fee: String(m.cod || 0), tot: String(m.total)
   });
+  var failed = new URLSearchParams(receipt);
+  failed.set('status', 'failed');
 
-  fetch(SCRIPT_URL, { method:'POST', mode:'no-cors', body: body })
-    .then(function(){ location.href = 'order-received.html?' + receipt.toString(); })
-    .catch(function(){
-      document.getElementById('failBox').style.display = 'block';
-      btn.disabled = false; btn.textContent = 'تأكيد الأوردر';
-    });
+  var go = function(params){ location.href = 'order-received.html?' + params.toString(); };
+  var showFail = function(){
+    document.getElementById('failBox').style.display = 'block';
+    btn.disabled = false; btn.textContent = 'تأكيد الأوردر';
+  };
+
+  /* الإرسال بعد ٣.٥ ثانية من فتح الصفحة: السكربت بيرفض أي أوردر أسرع من ٣ ثواني */
+  var send = function(){
+    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 15000) : null;
+    fetch(SCRIPT_URL, { method:'POST', body: body, signal: ctrl ? ctrl.signal : undefined })
+      .then(function(r){ return r.text(); })
+      .then(function(text){
+        if (timer) clearTimeout(timer);
+        var data = null;
+        try { data = JSON.parse(text); } catch(e){ data = null; }
+        if (data && data.ok === false){
+          failed.set('reason', String(data.msg || 'unknown'));
+          go(failed);
+          return;
+        }
+        go(receipt);
+      })
+      .catch(function(){
+        if (timer) clearTimeout(timer);
+        if (navigator.onLine === false){ showFail(); return; }
+        go(receipt);
+      });
+  };
+  setTimeout(send, Math.max(0, 3500 - (Date.now() - LOADED_AT)));
 });
 </script>
 
