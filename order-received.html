@@ -54,6 +54,8 @@
 .pay-card .btn{margin:6px auto 0;}
 .rcpt-note{text-align:center;margin-top:16px;font-size:11.5px;color:var(--muted);line-height:1.9;}
 .rcpt-note a{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px;}
+.rcpt-tick.bad{background:#fdf1ef;color:#a4402f;}
+.fail-msg{padding:12px 0 0;font-size:12.5px;color:var(--ink-2);line-height:1.95;}
 </style>
 </head>
 <body>
@@ -91,6 +93,24 @@
       <div class="rcpt-rows" id="rows"></div>
       <div class="rcpt-total"><span>الإجمالي المطلوب دفعه</span><b id="tot">—</b></div>
       <div class="rcpt-eta" id="eta">التوصيل المتوقع: من ٢ لـ ٥ أيام عمل بعد تأكيد الأوردر.</div>
+    </div>
+
+    <div class="rcpt" id="failCard" style="display:none">
+      <div class="rcpt-head">
+        <div class="rcpt-tick bad">!</div>
+        <div>
+          <div class="rcpt-lbl">الأوردر</div>
+          <div class="rcpt-ref" id="failTitle">ماسجلش</div>
+        </div>
+      </div>
+      <p class="fail-msg" id="failMsg"></p>
+      <div class="rcpt-total"><span>الإجمالي اللي كنت هتدفعه</span><b id="failTot">—</b></div>
+      <div class="rcpt-eta" id="failRef"></div>
+    </div>
+
+    <div class="rcpt-actions" id="failActions" style="display:none">
+      <a class="btn btn-gold" id="failWa" href="https://wa.me/201019098061" target="_blank" rel="noopener">ابعت الأوردر على واتساب</a>
+      <a class="btn btn-store" id="failRetry" href="order.html">جرب تاني</a>
     </div>
 
     <div class="pay-card" id="payBox" style="display:none"></div>
@@ -145,14 +165,52 @@ if (!tot) tot = items + ship + fee;
 
 function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]; }); }
 
-if (!ref && !product && !items){
+function waText(){
+  return ['أوردر من الموقع — رقم الأوردر ' + (ref || ''),
+    name ? 'الاسم: ' + name : '',
+    'العطر: ' + product + ' — ' + ar(size) + ' × ' + ar(qty),
+    'الإجمالي: ' + fmt(tot) + ' (شامل الشحن' + (fee ? ' ورسوم الدفع عند الاستلام' : '') + ')',
+    [city, gov].filter(function(x){ return x; }).join('، ') ? 'العنوان: ' + [city, gov].filter(function(x){ return x; }).join('، ') : '',
+    pay ? 'الدفع: ' + pay : ''].filter(function(x){ return x; }).join('\n');
+}
+
+if (g('status') === 'failed'){
+  document.getElementById('rcptCard').style.display = 'none';
+  document.getElementById('actions').style.display = 'none';
+  document.getElementById('failCard').style.display = 'block';
+  document.getElementById('failActions').style.display = 'flex';
+  var reason = g('reason');
+  var MSGS = {
+    'bad_timing': 'الصفحة كانت مفتوحة فترة طويلة قبل ما تبعت الأوردر، فالسيرفر رفضه. اضغط جرب تاني وابعته من الأول.',
+    'duplicate': 'الرقم ده عمل أوردر قبل كده بدقيقتين. لو ده أوردر تاني، استنى دقيقتين وجرب تاني، أو ابعته على واتساب.',
+    'invalid_phone': 'رقم الموبايل مش مقبول. راجع الرقم وجرب تاني.',
+    'invalid_address': 'العنوان مش كامل. اكتب الشارع ورقم العمارة وجرب تاني.',
+    'invalid_name': 'الاسم ناقص. اكتب اسمك وجرب تاني.',
+    'invalid_product': 'العطر أو المقاس مش متحدد. ارجع لصفحة الطلب واختارهم وجرب تاني.'
+  };
+  var soft = !MSGS[reason];
+  document.getElementById('failTitle').textContent = soft ? 'مش متأكدين إنه اتسجل' : 'ماسجلش';
+  document.getElementById('failMsg').textContent = soft
+    ? 'حصلت مشكلة عندنا وقت تسجيل الأوردر، ومش متأكدين إنه اتسجل. ابعته على واتساب وهنظبطه فورًا.'
+    : MSGS[reason];
+  document.getElementById('failTot').textContent = fmt(tot);
+  document.getElementById('failRef').textContent = ref ? ('رقم المحاولة ' + ref + ' — لو الأوردر وصلنا هيتسجل بالرقم ده.') : '';
+  document.title = 'الأوردر ماسجلش | Murelle Perfume موريل';
+  var h1 = document.querySelector('.sec-title h1'), sub = document.querySelector('.sec-title p');
+  if (h1) h1.textContent = 'الأوردر ماسجلش';
+  if (sub) sub.textContent = 'مش هنعتبره وصل غير لما يوصلك تأكيد مننا. ابعته على واتساب أو جرب تاني.';
+  document.getElementById('failWa').href = 'https://wa.me/201019098061?text=' + encodeURIComponent(waText());
+  var retry = 'order.html';
+  if (g('slug')) retry += '?p=' + encodeURIComponent(g('slug')) + (g('size') ? '&s=' + encodeURIComponent(g('size')) : '');
+  document.getElementById('failRetry').href = retry;
+} else if (!ref && !product && !items){
   document.getElementById('rcptCard').style.display = 'none';
   document.getElementById('actions').style.display = 'none';
   document.getElementById('emptyBox').style.display = 'block';
 } else {
   document.getElementById('ref').textContent = ref || '—';
 
-  var tanta = gov === 'الغربية';
+  var tanta = gov === 'طنطا';
   var rows = [];
   function row(k, v){ rows.push('<div class="rcpt-row"><span>' + k + '</span><b>' + v + '</b></div>'); }
 
@@ -169,7 +227,7 @@ if (!ref && !product && !items){
 
   document.getElementById('tot').textContent = fmt(tot);
   document.getElementById('eta').textContent = tanta
-    ? 'التوصيل المتوقع: نفس اليوم داخل طنطا، وخارج طنطا من ٢ لـ ٥ أيام عمل بعد تأكيد الأوردر.'
+    ? 'التوصيل المتوقع: نفس اليوم داخل طنطا بعد تأكيد الأوردر.'
     : 'التوصيل المتوقع: من ٢ لـ ٥ أيام عمل بعد تأكيد الأوردر.';
 
   var payBox = document.getElementById('payBox');
@@ -191,13 +249,7 @@ if (!ref && !product && !items){
     payBox.style.display = 'block';
   }
 
-  var waText = ['أوردر من الموقع — رقم الأوردر ' + (ref || ''),
-    name ? 'الاسم: ' + name : '',
-    'العطر: ' + product + ' — ' + ar(size) + ' × ' + ar(qty),
-    'الإجمالي: ' + fmt(tot) + ' (شامل الشحن' + (fee ? ' ورسوم الدفع عند الاستلام' : '') + ')',
-    [city, gov].filter(function(x){ return x; }).join('، ') ? 'العنوان: ' + [city, gov].filter(function(x){ return x; }).join('، ') : '',
-    pay ? 'الدفع: ' + pay : ''].filter(function(x){ return x; }).join('\n');
-  document.getElementById('waBtn').href = 'https://wa.me/201019098061?text=' + encodeURIComponent(waText);
+  document.getElementById('waBtn').href = 'https://wa.me/201019098061?text=' + encodeURIComponent(waText());
 }
 </script>
 </body>
