@@ -184,6 +184,7 @@
   function isIOS() {
     return /iPad|iPhone|iPod/.test(ua()) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   }
+  function isAndroid() { return /Android/i.test(ua()); }
 
   /* ---------- الاستايل ---------- */
   var CSS =
@@ -310,6 +311,7 @@
       return;
     }
     if (isIOS()) { openSheet(); return; }
+    if (isAndroid()) { openSheet(); return; }
     hide();  // أي حالة تانية: منعملش حاجة
   }
 
@@ -335,6 +337,19 @@
         '</ol>' +
         '<button class="mib-ok" type="button">تمام</button>' +
       '</div>';
+    if (isAndroid()) {
+      ov.innerHTML =
+        '<div class="mib-sh">' +
+          '<h2>ثبت موريل على شاشتك</h2>' +
+          '<p>من قائمة المتصفح:</p>' +
+          '<ol>' +
+            '<li><b>1</b><span>افتح قائمة المتصفح «⋮»</span></li>' +
+            '<li><b>2</b><span>اختار «Install app / تثبيت التطبيق» أو «Add to Home screen / إضافة إلى الشاشة الرئيسية»</span></li>' +
+            '<li><b>3</b><span>أكد الاختيار بالضغط على «Install / تثبيت» أو «Add / إضافة»</span></li>' +
+          '</ol>' +
+          '<button class="mib-ok" type="button">تمام</button>' +
+        '</div>';
+    }
     ov.addEventListener('click', function (e) { if (e.target === ov) closeSheet(); });
     ov.querySelector('.mib-ok').addEventListener('click', function () {
       write('done');  // شاف الخطوات، خلاص
@@ -348,16 +363,18 @@
 
   /* ---------- الأحداث ---------- */
   window.addEventListener('beforeinstallprompt', function (e) {
-    e.preventDefault();     // بنوقف البرومبت التلقائي ونستخدم زرارنا
+    e.preventDefault();
     deferred = e;
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', function () { setTimeout(show, 1200); });
-    } else {
-      setTimeout(show, 1200);
-    }
   });
 
   window.addEventListener('appinstalled', function () { write('done'); hide(); });
+
+  function androidInit() {
+    if (!isAndroid() || alreadyHandled() || isStandalone()) return;
+    setTimeout(show, 2500);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', androidInit);
+  else androidInit();
 
   // آيفون: مفيش حدث تثبيت، فبنعرض الشريط بعد ما الصفحة تهدى
   function iosInit() {
