@@ -139,3 +139,235 @@
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',run); else run();
 })();
+
+
+/* ===== شريط «ثبت التطبيق» — إضافة صغيرة (نفس الملف بيحمّله كل الصفحات) ===== */
+/* شريط «ثبت التطبيق» — إضافة صغيرة على موقع موريل (ملف واحد، من غير أي مكتبات) */
+(function () {
+  'use strict';
+
+  /* مسار الموقع: بناخده من مسار الملف نفسه، فيشتغل على الجذر أو على أي مجلد */
+  var BASE = (function () {
+    try {
+      var s = document.currentScript || document.querySelector('script[src*="install-bar"]');
+      if (s && s.src) return s.src.replace(/[?#].*$/, '').replace(/[^/]*$/, '');
+    } catch (e) {}
+    return '/';
+  })();
+
+  var KEY = 'murelle_install_bar_v1';   // 'done' = خلاص، أو وقت آخر ظهور
+  var COOLDOWN = 7 * 24 * 60 * 60 * 1000; // لو تجاهله من غير ما يقفل: منظهرش تاني لمدة أسبوع
+  var deferred = null;      // حدث beforeinstallprompt على أندرويد
+  var el = null, sheet = null, shown = false;
+
+  /* ---------- التخزين (لو المتصفح مانع الستوريدج، الشريط يشتغل عادي في الصفحة الحالية) ---------- */
+  function read() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  function write(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+
+  function isStandalone() {
+    try {
+      if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return true;
+      if (window.navigator.standalone === true) return true;   // آيفون
+    } catch (e) {}
+    return false;
+  }
+
+  function alreadyHandled() {
+    var v = read();
+    if (!v) return false;
+    if (v === 'done') return true;
+    var t = parseInt(v, 10);
+    return t > 0 && (Date.now() - t) < COOLDOWN;
+  }
+
+  function ua() { return navigator.userAgent || ''; }
+  function isIOS() {
+    return /iPad|iPhone|iPod/.test(ua()) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  }
+
+  /* ---------- الاستايل ---------- */
+  var CSS =
+    '.mib{position:fixed;inset-inline:10px;bottom:calc(66px + env(safe-area-inset-bottom));z-index:57;' +
+    'display:flex;align-items:center;gap:10px;direction:rtl;text-align:right;' +
+    'background:#fff;border:1px solid rgba(0,0,0,.10);border-radius:16px;padding:8px 10px;' +
+    'box-shadow:0 10px 30px rgba(0,0,0,.16);font-family:inherit;' +
+    'opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .22s ease,transform .22s ease}' +
+    '.mib.on{opacity:1;transform:none;pointer-events:auto}' +
+    '.mib-ico{width:34px;height:34px;border-radius:10px;flex:0 0 auto;display:block}' +
+    '.mib-txt{flex:1 1 auto;min-width:0;line-height:1.25}' +
+    '.mib-txt strong{display:block;font-size:13px;font-weight:600;color:#0f0f0f}' +
+    '.mib-txt span{display:block;font-size:10.5px;color:#8a8a84;margin-top:2px}' +
+    '.mib-btn{flex:0 0 auto;border:0;border-radius:999px;background:#0f0f0f;color:#fff;' +
+    'font-family:inherit;font-size:12px;font-weight:600;padding:9px 16px;cursor:pointer}' +
+    '.mib-btn:active{opacity:.85}' +
+    '.mib-x{flex:0 0 auto;border:0;background:none;color:#9a9a94;font-size:20px;line-height:1;' +
+    'padding:0 2px;cursor:pointer;font-family:inherit}' +
+    /* مش بنغطي الزرار العايم ولا إشعار العرض: بنطلعهم لفوق شوية وطول ما الشريط ظاهر */
+    'body.mib-on .float-wa{bottom:calc(132px + env(safe-area-inset-bottom))}' +
+    'body.mib-on .offer-toast{bottom:calc(184px + env(safe-area-inset-bottom))}' +
+    '@media (min-width:760px){.mib{display:none}}' +
+    /* شيت شرح الآيفون */
+    '.mib-ov{position:fixed;inset:0;z-index:140;background:rgba(0,0,0,.45);display:flex;align-items:flex-end}' +
+    '.mib-ov[hidden]{display:none}' +
+    '.mib-sh{width:100%;background:#fff;border-radius:20px 20px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom));' +
+    'direction:rtl;text-align:right;font-family:inherit;box-shadow:0 -10px 40px rgba(0,0,0,.25)}' +
+    '.mib-sh h2{margin:0 0 4px;font-size:15px;font-weight:700;color:#0f0f0f}' +
+    '.mib-sh p{margin:0 0 14px;font-size:11.5px;color:#8a8a84}' +
+    '.mib-sh ol{margin:0 0 16px;padding:0;list-style:none;display:grid;gap:12px}' +
+    '.mib-sh li{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:#1b1b1b;line-height:1.5}' +
+    '.mib-sh li b{flex:0 0 22px;height:22px;border-radius:50%;background:#0f0f0f;color:#fff;' +
+    'font-size:11px;display:flex;align-items:center;justify-content:center;margin-top:1px}' +
+    '.mib-sh li svg{width:17px;height:17px;vertical-align:-3px;margin:0 2px}' +
+    '.mib-sh .mib-ok{width:100%;border:0;border-radius:999px;background:#0f0f0f;color:#fff;' +
+    'font-family:inherit;font-size:13px;font-weight:600;padding:13px;cursor:pointer}' +
+    '.mib-sh .mib-step-demo{display:block;margin-top:6px;font-size:11px;color:#8a8a84}';
+
+  function injectCSS() {
+    var s = document.createElement('style');
+    s.id = 'mib-css';
+    s.textContent = CSS;
+    (document.head || document.documentElement).appendChild(s);
+  }
+
+
+  /* بعض الصفحات (زي صفحات العطور) ناقصها ربط المانيفست، ومن غيره كروم مش هيعرض برومبت التثبيت.
+     نضيفه هنا بهدوء لو مش موجود. */
+  function ensureManifest() {
+    try {
+      if (document.querySelector('link[rel="manifest"]')) return;
+      var l = document.createElement('link');
+      l.rel = 'manifest';
+      l.href = BASE + 'manifest.webmanifest';
+      (document.head || document.documentElement).appendChild(l);
+    } catch (e) {}
+  }
+
+  /* بعض الصفحات (زي صفحات العطور) مش بتسجل الـ service worker، ومن غيره كروم مش هيعرض برومبت التثبيت.
+     نسجله هنا مرة واحدة بهدوء، ولو فشل مفيش أي أثر على الصفحة. */
+  function ensureSW() {
+    try {
+      if (!('serviceWorker' in navigator)) return;
+      if (navigator.serviceWorker.controller) return;
+      navigator.serviceWorker.register(BASE + 'sw.js').catch(function () {});
+    } catch (e) {}
+  }
+
+  /* ---------- الشريط ---------- */
+  function build() {
+    var d = document.createElement('div');
+    d.className = 'mib';
+    d.setAttribute('role', 'complementary');
+    d.setAttribute('aria-label', 'تثبيت تطبيق موريل');
+    d.setAttribute('aria-hidden', 'true');
+    d.innerHTML =
+      '<img class="mib-ico" src="' + BASE + 'img/icon-192.png" alt="" width="34" height="34" loading="lazy" decoding="async">' +
+      '<div class="mib-txt"><strong>ثبت التطبيق</strong><span>موريل على شاشتك، أسرع وأسهل</span></div>' +
+      '<button class="mib-btn" type="button">تثبيت</button>' +
+      '<button class="mib-x" type="button" aria-label="إغلاق">&times;</button>';
+
+    d.querySelector('.mib-x').addEventListener('click', function () {
+      write('done');            // قفل الشريط = مبيظهرش تاني على الجهاز دا
+      hide();
+    });
+    d.querySelector('.mib-btn').addEventListener('click', onTap);
+    document.body.appendChild(d);
+    return d;
+  }
+
+  function show() {
+    if (shown || !document.body) return;
+    if (alreadyHandled() || isStandalone()) return;
+    if (!el) el = build();
+    shown = true;
+    write(String(Date.now()));               // اتفرض عليه مرة، مش هنكررها كل صفحة
+    document.body.classList.add('mib-on');
+    el.setAttribute('aria-hidden', 'false');
+    requestAnimationFrame(function () { el.classList.add('on'); });
+  }
+
+  function hide() {
+    document.body.classList.remove('mib-on');
+    if (el) {
+      el.classList.remove('on');
+      el.setAttribute('aria-hidden', 'true');
+    }
+    shown = false;
+  }
+
+  /* ---------- الضغط على «تثبيت» ---------- */
+  function onTap() {
+    if (deferred) {
+      var d = deferred;
+      deferred = null;
+      hide();
+      try {
+        d.prompt();
+        d.userChoice.then(function (c) {
+          if (c && c.outcome === 'accepted') write('done');  // اتثبت
+          else write('done');                                 // رفض البرومبت = مبنزنش تاني
+        });
+      } catch (e) { write('done'); }
+      return;
+    }
+    if (isIOS()) { openSheet(); return; }
+    hide();  // أي حالة تانية: منعملش حاجة
+  }
+
+  /* ---------- شيت شرح الآيفون ---------- */
+  function openSheet() {
+    if (sheet) { sheet.hidden = false; return; }
+    var ov = document.createElement('div');
+    ov.className = 'mib-ov';
+    ov.setAttribute('role', 'dialog');
+    ov.setAttribute('aria-modal', 'true');
+    ov.setAttribute('aria-label', 'طريقة تثبيت التطبيق');
+    ov.innerHTML =
+      '<div class="mib-sh">' +
+        '<h2>ثبت موريل على شاشتك</h2>' +
+        '<p>خطوتين بس من سفاري:</p>' +
+        '<ol>' +
+          '<li><b>1</b><span>اضغط زرار المشاركة ' +
+            '<svg viewBox="0 0 24 24" fill="none" stroke="#0f0f0f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+            '<path d="M12 15V3"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>' +
+            ' تحت في الشريط</span></li>' +
+          '<li><b>2</b><span>اختار «إضافة إلى الشاشة الرئيسية»</span></li>' +
+          '<li><b>3</b><span>اضغط «إضافة»</span></li>' +
+        '</ol>' +
+        '<button class="mib-ok" type="button">تمام</button>' +
+      '</div>';
+    ov.addEventListener('click', function (e) { if (e.target === ov) closeSheet(); });
+    ov.querySelector('.mib-ok').addEventListener('click', function () {
+      write('done');  // شاف الخطوات، خلاص
+      closeSheet();
+      hide();
+    });
+    document.body.appendChild(ov);
+    sheet = ov;
+  }
+  function closeSheet() { if (sheet) sheet.hidden = true; }
+
+  /* ---------- الأحداث ---------- */
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();     // بنوقف البرومبت التلقائي ونستخدم زرارنا
+    deferred = e;
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', function () { setTimeout(show, 1200); });
+    } else {
+      setTimeout(show, 1200);
+    }
+  });
+
+  window.addEventListener('appinstalled', function () { write('done'); hide(); });
+
+  // آيفون: مفيش حدث تثبيت، فبنعرض الشريط بعد ما الصفحة تهدى
+  function iosInit() {
+    if (!isIOS() || alreadyHandled() || isStandalone()) return;
+    setTimeout(show, 2500);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iosInit);
+  else iosInit();
+
+  injectCSS();
+  ensureManifest();
+  ensureSW();
+})();
