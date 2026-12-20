@@ -155,7 +155,7 @@
     return '/';
   })();
 
-  var KEY = 'murelle_install_bar_v1';   // 'done' = خلاص، أو وقت آخر ظهور
+  var KEY = 'murelle_install_bar_v2';   // 'done' = خلاص، أو وقت آخر ظهور
   var COOLDOWN = 7 * 24 * 60 * 60 * 1000; // لو تجاهله من غير ما يقفل: منظهرش تاني لمدة أسبوع
   var deferred = null;      // حدث beforeinstallprompt على أندرويد
   var el = null, sheet = null, shown = false;
