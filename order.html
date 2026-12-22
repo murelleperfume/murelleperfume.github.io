@@ -135,7 +135,7 @@
           <label for="gov">المحافظة <span class="req">*</span></label>
           <select id="gov" name="gov" required>
             <option value="">اختار المحافظة</option>
-            <option value="طنطا">طنطا (شحن ٣٠ جنيه — نفس اليوم)</option>
+            <option value="طنطا">طنطا (توصيل نفس اليوم)</option>
             <option value="الغربية">الغربية</option>
             <option value="القاهرة">القاهرة</option>
             <option value="الجيزة">الجيزة</option>
@@ -184,7 +184,7 @@
           <option value="الدفع عند الاستلام" selected>الدفع عند الاستلام (رسوم تحصيل ٢٠ جنيه)</option>
           <option value="تحويل إنستا باي / فودافون كاش">تحويل إنستا باي / فودافون كاش (بدون رسوم)</option>
         </select>
-        <div id="codNote" style="display:none;margin-top:8px;font-size:.9rem;opacity:.85">رسوم التحصيل للدفع عند الاستلام ٢٠ جنيه، ظاهرة في سطر الشحن جوه الإجمالي فوق. التحويل بإنستا باي أو فودافون كاش من غير الرسوم دي.</div>
+        <div id="codNote" style="display:none;margin-top:8px;font-size:.9rem;opacity:.85">رسوم التحصيل للدفع عند الاستلام ٢٠ جنيه، ظاهرة في الإجمالي فوق. التحويل بإنستا باي أو فودافون كاش من غير الرسوم دي. الشحن بيتحدد معاك على واتساب قبل التسليم.</div>
       </div>
 
       <div class="field">
@@ -197,7 +197,7 @@
       </div>
       <input type="hidden" id="ts" name="ts" value="">
 
-      <div class="ship-note" id="shipNote">طنطا (المدينة): شحن ٣٠ جنيه وتوصيل نفس اليوم · باقي المحافظات ومنها باقي مدن الغربية: شحن ٩٠ جنيه، والتوصيل من ٢ لـ ٥ أيام عمل · الدفع عند الاستلام بيضيف ٢٠ جنيه رسوم تحصيل على الشحن · الإجمالي اللي فوق هو اللي هتدفعه.</div>
+      <div class="ship-note" id="shipNote">طنطا (المدينة): توصيل نفس اليوم · باقي المحافظات ومنها باقي مدن الغربية: التوصيل من ٢ لـ ٥ أيام عمل · الشحن بيتحدد معاك على واتساب قبل التسليم · الدفع عند الاستلام بيضيف ٢٠ جنيه رسوم تحصيل · الإجمالي اللي فوق هو اللي هتدفعه.</div>
 
       <div class="fail" id="failBox">حصلت مشكلة أثناء إرسال الأوردر. جرب تاني، أو اطلب على واتساب.</div>
 
@@ -207,7 +207,7 @@
 
     <div class="card" id="payInfo" style="margin-top:16px;text-align:center;padding:20px">
       <h2 style="font-size:1.1rem;margin:0 0 8px">الدفع بالتحويل</h2>
-      <p style="margin:0 0 8px;font-size:.9rem">الدفع عند الاستلام بيضيف ٢٠ جنيه رسوم تحصيل (داخلة في سطر الشحن فوق)، والتحويل من غير زيادة.</p>
+      <p style="margin:0 0 8px;font-size:.9rem">الدفع عند الاستلام بيضيف ٢٠ جنيه رسوم تحصيل (ظاهرة في الإجمالي فوق)، والتحويل من غير زيادة. الشحن بيتحدد معاك على واتساب قبل التسليم.</p>
       <p style="margin:0 0 4px">إنستا باي:</p>
       <p dir="ltr" style="margin:0 0 12px;font-weight:600;user-select:all">mohamedibrahim1962002@instapay</p>
       <p style="margin:0 0 4px">فودافون كاش:</p>
@@ -303,9 +303,10 @@ function unitPrice(total, q){
   }
   return Math.round((total/q)*100)/100;
 }
-var COD_FEE = 20, SHIP_TANTA = 30, SHIP_OTHER = 90;
+var COD_FEE = 20;
+/* الشحن مبقاش بيتحسب في الأوردر: بيتحدد مع العميل على واتساب قبل التسليم */
 function isTanta(gov){ return gov === 'طنطا'; }
-function shipFor(gov){ if (!gov) return null; return isTanta(gov) ? SHIP_TANTA : SHIP_OTHER; }
+function shipFor(gov){ return 0; }
 function orderMath(){
   var q = Math.min(3, Math.max(1, parseInt(qtyInp.value||'1',10)));
   var pr = currentPrice();
@@ -328,15 +329,10 @@ function updateTotal(){
     totalEl.textContent = '—'; sum.innerHTML = ''; label.textContent = 'الإجمالي';
   } else {
     totalEl.textContent = fmt(m.total);
-    label.textContent = m.ship == null ? 'الإجمالي (بدون الشحن)' : 'الإجمالي المطلوب دفعه';
+    label.textContent = 'الإجمالي المطلوب دفعه';
     var rows = ['<div class="sum-row"><span>سعر العطر</span><b>' + fmt(m.items) + '</b></div>'];
-    if (m.ship == null){
-      if (m.cod) rows.push('<div class="sum-row"><span>رسوم الدفع عند الاستلام</span><b>' + fmt(m.cod) + '</b></div>');
-      rows.push('<div class="sum-note">الشحن بيتحدد بعد ما تختار المحافظة: ٣٠ جنيه طنطا · ٩٠ جنيه باقي المحافظات</div>');
-    } else {
-      rows.push('<div class="sum-row"><span>الشحن (' + (isTanta(govSel.value) ? 'طنطا' : 'باقي المحافظات') + ')</span><b>' + fmt(m.ship) + '</b></div>');
-      if (m.cod) rows.push('<div class="sum-row"><span>رسوم الدفع عند الاستلام</span><b>' + fmt(m.cod) + '</b></div>');
-    }
+    if (m.cod) rows.push('<div class="sum-row"><span>رسوم الدفع عند الاستلام</span><b>' + fmt(m.cod) + '</b></div>');
+    rows.push('<div class="sum-note">الشحن بيتحدد معاك على واتساب قبل التسليم</div>');
     sum.innerHTML = rows.join('');
   }
   if (m.bundle && m.items && m.real > m.total){

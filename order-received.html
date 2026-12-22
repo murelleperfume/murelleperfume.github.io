@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>تم تأكيد أوردرك | Murelle Perfume موريل</title>
 <meta name="robots" content="noindex, follow">
-<meta name="description" content="أوردرك من موريل اتأكد: رقم الأوردر، العطر والمقاس، الإجمالي شامل الشحن، طريقة الدفع وموعد التوصيل المتوقع.">
+<meta name="description" content="أوردرك من موريل اتأكد: رقم الأوردر، العطر والمقاس، الإجمالي، طريقة الدفع وموعد التوصيل المتوقع.">
 <link rel="canonical" href="https://murelleperfume.github.io/order-received.html">
 <link rel="icon" href="img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -169,7 +169,8 @@ function waText(){
   return ['أوردر من الموقع — رقم الأوردر ' + (ref || ''),
     name ? 'الاسم: ' + name : '',
     'العطر: ' + product + ' — ' + ar(size) + ' × ' + ar(qty),
-    'الإجمالي: ' + fmt(tot) + ' (شامل الشحن' + (fee ? ' ورسوم الدفع عند الاستلام' : '') + ')',
+    'الإجمالي: ' + fmt(tot) + (fee ? ' (شامل رسوم الدفع عند الاستلام)' : ''),
+    'الشحن بيتحدد معاك على واتساب قبل التسليم',
     [city, gov].filter(function(x){ return x; }).join('، ') ? 'العنوان: ' + [city, gov].filter(function(x){ return x; }).join('، ') : '',
     pay ? 'الدفع: ' + pay : ''].filter(function(x){ return x; }).join('\n');
 }
@@ -220,6 +221,7 @@ if (g('status') === 'failed'){
   row('الكمية', ar(qty) + ' زجاجة');
   row('سعر العطر', fmt(items));
   if (ship) row('الشحن (' + (tanta ? 'طنطا' : 'باقي المحافظات') + ')', fmt(ship));
+  else row('الشحن', 'بيتحدد معاك على واتساب قبل التسليم');
   if (fee) row('رسوم الدفع عند الاستلام', fmt(fee));
   if (pay) row('طريقة الدفع', esc(pay));
   if (gov) row('العنوان', esc([city, gov].filter(function(x){ return x; }).join('، ')));
@@ -245,7 +247,7 @@ if (g('status') === 'failed'){
   } else {
     payBox.innerHTML =
       '<h2>الدفع عند الاستلام</h2>' +
-      '<p>هتدفع ' + fmt(tot) + ' للمندوب وقت التسليم، والإجمالي ده شامل الشحن ورسوم التحصيل.</p>';
+      '<p>هتدفع ' + fmt(tot) + ' للمندوب وقت التسليم، والإجمالي ده شامل رسوم التحصيل. الشحن بيتحدد معاك على واتساب قبل التسليم.</p>';
     payBox.style.display = 'block';
   }
 
