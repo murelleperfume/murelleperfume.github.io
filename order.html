@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>اطلب أونلاين | Murelle Perfume موريل</title>
-<meta name="description" content="اطلب عطرك من موريل أونلاين: املأ البيانات وهنوصلك للتأكيد. توصيل لكل المحافظات وعرض الباقات على ٥٠ مل (٣٠٠ / ٥٤٠ / ٦٦٦) و١٠٠ مل (٦٠٠ / ١٠٨٠ / ١٣٣٢ جنيه).">
+<meta name="description" content="اطلب عطرك من موريل أونلاين: اختار العطر والمقاس والكمية وطريقة الدفع والعنوان، وأتم الأوردر فورًا. توصيل لكل المحافظات وعرض الباقات على ٥٠ مل (٣٠٠ / ٥٤٠ / ٦٦٦) و١٠٠ مل (٦٠٠ / ١٠٨٠ / ١٣٣٢ جنيه).">
 <link rel="canonical" href="https://murelleperfume.github.io/order.html">
 <link rel="icon" href="img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -46,7 +46,7 @@
   <div class="container">
     <div class="sec-title">
       <h1>اطلب أونلاين</h1>
-      <p>املأ بياناتك وهنوصلك على رقمك لتأكيد الأوردر. الدفع عند الاستلام أو تحويل إنستا باي / فودافون كاش.</p>
+      <p>اختار العطر والمقاس والكمية، واكتب اسمك ورقمك وعنوانك، واختار طريقة الدفع، وأتم الأوردر. الدفع عند الاستلام أو تحويل إنستا باي / فودافون كاش.</p>
     </div>
 
     <form id="orderForm" class="card" method="post" action="https://script.google.com/macros/s/AKfycbzrO1Z59eNWMAhF1Q54x41pNLnFffnCf4UgqhUVOF9h2AMTUJpI6XhJsnJ9G6iwUsw/exec" novalidate>
@@ -126,7 +126,7 @@
       <div class="field" id="f-phone">
         <label for="phone">رقم الموبايل <span class="req">*</span></label>
         <input type="tel" id="phone" name="phone" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" maxlength="20" required>
-        <div class="hint">رقم موبايل مصري هنكلمك عليه لتأكيد الأوردر (١١ رقم بيبدأ بـ 01). لو كتبته بكود الدولة +20 أو 0020 بنحوّله لوحده.</div>
+        <div class="hint">رقم موبايل مصري للتواصل بخصوص التوصيل (١١ رقم بيبدأ بـ 01). لو كتبته بكود الدولة +20 أو 0020 بنحوّله لوحده.</div>
         <div class="err">اكتب رقم موبايل مصري صحيح (١١ رقم ويبدأ بـ 010 أو 011 أو 012 أو 015).</div>
       </div>
 
@@ -197,11 +197,12 @@
       </div>
       <input type="hidden" id="ts" name="ts" value="">
 
-      <div class="ship-note" id="shipNote">طنطا (المدينة): شحن ٣٠ جنيه وتوصيل نفس اليوم · باقي المحافظات ومنها باقي مدن الغربية: شحن ٩٠ جنيه، والتوصيل من ٢ لـ ٥ أيام عمل · الدفع عند الاستلام بيضيف ٢٠ جنيه رسوم تحصيل على الشحن · تأكيد الأوردر بيكون بالتواصل معاك الأول.</div>
+      <div class="ship-note" id="shipNote">طنطا (المدينة): شحن ٣٠ جنيه وتوصيل نفس اليوم · باقي المحافظات ومنها باقي مدن الغربية: شحن ٩٠ جنيه، والتوصيل من ٢ لـ ٥ أيام عمل · الدفع عند الاستلام بيضيف ٢٠ جنيه رسوم تحصيل على الشحن · الإجمالي اللي فوق هو اللي هتدفعه.</div>
 
       <div class="fail" id="failBox">حصلت مشكلة أثناء إرسال الأوردر. جرب تاني، أو اطلب على واتساب.</div>
 
-      <button type="submit" class="btn btn-gold" id="submitBtn">تأكيد الأوردر</button>
+      <p style="margin:10px 0 0;font-size:.92rem;opacity:.85;text-align:center">لما تدوس «إتمام الأوردر» بيتسجل الأوردر فورًا، وبيظهرلك على الصفحة اللي بعدها رقم الأوردر والإجمالي وطريقة الدفع وموعد التوصيل.</p>
+      <button type="submit" class="btn btn-gold" id="submitBtn">إتمام الأوردر</button>
     </form>
 
     <div class="card" id="payInfo" style="margin-top:16px;text-align:center;padding:20px">
@@ -439,7 +440,7 @@ orderFormEl.addEventListener('submit', function(ev){
   var go = function(params){ location.href = 'order-received.html?' + params.toString(); };
   var showFail = function(){
     document.getElementById('failBox').style.display = 'block';
-    btn.disabled = false; btn.textContent = 'تأكيد الأوردر';
+    btn.disabled = false; btn.textContent = 'إتمام الأوردر';
   };
 
   /* الإرسال بعد ٣.٥ ثانية من فتح الصفحة: السكربت بيرفض أي أوردر أسرع من ٣ ثواني */

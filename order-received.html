@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>تم استلام أوردرك | Murelle Perfume موريل</title>
+<title>تم تأكيد أوردرك | Murelle Perfume موريل</title>
 <meta name="robots" content="noindex, follow">
-<meta name="description" content="تأكيد استلام الأوردر من موريل: رقم الأوردر، العطر والمقاس، الإجمالي شامل الشحن، طريقة الدفع وموعد التوصيل المتوقع.">
+<meta name="description" content="أوردرك من موريل اتأكد: رقم الأوردر، العطر والمقاس، الإجمالي شامل الشحن، طريقة الدفع وموعد التوصيل المتوقع.">
 <link rel="canonical" href="https://murelleperfume.github.io/order-received.html">
 <link rel="icon" href="img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -78,8 +78,8 @@
 <section>
   <div class="container">
     <div class="sec-title">
-      <h1>تم استلام أوردرك ✓</h1>
-      <p>شكراً ليك! هنكلمك على رقمك لتأكيد الأوردر وتفاصيل الشحن.</p>
+      <h1>تم تأكيد أوردرك ✓</h1>
+      <p>شكراً ليك! أوردرك اتسجل واتأكد، وده ملخصه. بنكلمك بس لو محتاجين نرتب معاك التوصيل.</p>
     </div>
 
     <div class="rcpt" id="rcptCard">
@@ -92,7 +92,7 @@
       </div>
       <div class="rcpt-rows" id="rows"></div>
       <div class="rcpt-total"><span>الإجمالي المطلوب دفعه</span><b id="tot">—</b></div>
-      <div class="rcpt-eta" id="eta">التوصيل المتوقع: من ٢ لـ ٥ أيام عمل بعد تأكيد الأوردر.</div>
+      <div class="rcpt-eta" id="eta">التوصيل المتوقع: من ٢ لـ ٥ أيام عمل من تاريخ الأوردر.</div>
     </div>
 
     <div class="rcpt" id="failCard" style="display:none">
@@ -198,7 +198,7 @@ if (g('status') === 'failed'){
   document.title = 'الأوردر ماسجلش | Murelle Perfume موريل';
   var h1 = document.querySelector('.sec-title h1'), sub = document.querySelector('.sec-title p');
   if (h1) h1.textContent = 'الأوردر ماسجلش';
-  if (sub) sub.textContent = 'مش هنعتبره وصل غير لما يوصلك تأكيد مننا. ابعته على واتساب أو جرب تاني.';
+  if (sub) sub.textContent = 'مش هنعتبره أوردر مؤكد غير لما يظهرلك رقم أوردر. ابعته على واتساب أو جرب تاني.';
   document.getElementById('failWa').href = 'https://wa.me/201019098061?text=' + encodeURIComponent(waText());
   var retry = 'order.html';
   if (g('slug')) retry += '?p=' + encodeURIComponent(g('slug')) + (g('size') ? '&s=' + encodeURIComponent(g('size')) : '');
@@ -227,8 +227,8 @@ if (g('status') === 'failed'){
 
   document.getElementById('tot').textContent = fmt(tot);
   document.getElementById('eta').textContent = tanta
-    ? 'التوصيل المتوقع: نفس اليوم داخل طنطا بعد تأكيد الأوردر.'
-    : 'التوصيل المتوقع: من ٢ لـ ٥ أيام عمل بعد تأكيد الأوردر.';
+    ? 'التوصيل المتوقع: نفس اليوم داخل طنطا.'
+    : 'التوصيل المتوقع: من ٢ لـ ٥ أيام عمل من تاريخ الأوردر.';
 
   var payBox = document.getElementById('payBox');
   if (pay.indexOf('تحويل') > -1){
