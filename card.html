@@ -45,9 +45,11 @@
     margin:0 auto 18px;
   }
   .mark img{
-    width:60px;height:60px;object-fit:contain;display:block;
+    display:block;
     filter:brightness(0) invert(1);
   }
+  .mark .crop{width:62px;height:62px;overflow:hidden;position:relative}
+  .mark .crop img{position:absolute;width:125.3px;height:auto;left:-31.9px;top:-21.4px;max-width:none}
   .eyebrow{
     display:block;
     font-size:11px;letter-spacing:.34em;
@@ -154,7 +156,7 @@
 <main class="board">
 
   <header class="head">
-    <div class="mark"><img src="img/logo.png" alt="Murelle Perfume"></div>
+    <div class="mark"><span class="crop"><img src="img/logo.png" alt="Murelle Perfume"></span></div>
     <span class="eyebrow">MURELLE PERFUME</span>
     <h1>تواصل مع موريل</h1>
     <p class="sub">دوس على أي حاجة تحت وهتلاقيها فتحت على طول.</p>
