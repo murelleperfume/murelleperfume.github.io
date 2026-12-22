@@ -2,299 +2,300 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>موريل | تواصل معنا</title>
-<meta name="description" content="كل طرق التواصل مع موريل برفيوم: واتساب، اتصال، إنستا باي، فودافون كاش، والسوشيال ميديا.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>موريل برفيوم | تواصل معنا</title>
+<meta name="description" content="كل طرق التواصل مع موريل برفيوم: واتساب، اتصال، إنستا باي، فودافون كاش، الموقع، والسوشيال ميديا.">
 <link rel="icon" href="img/logo.png">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#f7f3ea">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#000;
-    --card:#0d0d0d;
-    --line:#262626;
-    --line-strong:#4a4a4a;
-    --fg:#fff;
-    --muted:#a3a3a3;
+    --bg:#f7f3ea;
+    --paper:#fffdf8;
+    --ink:#16130e;
+    --ink-2:#4a4335;
+    --muted:#8a8070;
+    --gold:#B08D3F;
+    --gold-deep:#8E6F26;
+    --gold-tint:#FBF2DC;
+    --line:#e7ddc8;
     --radius:18px;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0}
   body{
     background:var(--bg);
-    color:var(--fg);
+    color:var(--ink);
     font-family:'Alexandria',system-ui,-apple-system,'Segoe UI',sans-serif;
     font-weight:300;
-    line-height:1.6;
-    min-height:100vh;
-    display:flex;
-    justify-content:center;
-    padding:32px 16px 40px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
   }
-  .board{width:100%;max-width:520px}
+  body::before{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(110% 50% at 50% 0%, #fffdf7, rgba(255,253,247,0) 60%),
+      radial-gradient(90% 45% at 50% 100%, #f1e9d8, rgba(241,233,216,0) 65%);
+  }
+  body::after{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.035;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .wrap{position:relative;z-index:2;max-width:520px;margin:0 auto;padding:22px 18px 46px}
+  .frame{margin-bottom:6px}
 
-  /* header */
-  .head{text-align:center;padding:8px 0 26px}
-  .mark{
-    width:92px;height:92px;
-    border:1px solid var(--line-strong);
-    border-radius:50%;
-    display:flex;align-items:center;justify-content:center;
-    margin:0 auto 18px;
+  /* ---------- hero ---------- */
+  .frame{
+    position:relative;border-radius:22px;overflow:hidden;
+    border:1px solid var(--line);
+    box-shadow:0 18px 40px rgba(96,74,30,.16), 0 2px 0 rgba(255,255,255,.8) inset;
+    background:#0d0b09;
   }
-  .mark img{
-    display:block;
-    filter:brightness(0) invert(1);
+  .frame img.photo{width:100%;height:330px;object-fit:cover;object-position:52% 48%;display:block}
+  .frame::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(180deg, rgba(255,253,248,.10) 0%, rgba(13,11,9,0) 32%, rgba(13,11,9,.35) 100%);
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);
+    border-radius:22px;
   }
-  .mark .crop{width:62px;height:62px;overflow:hidden;position:relative}
-  .mark .crop img{position:absolute;width:125.3px;height:auto;left:-31.9px;top:-21.4px;max-width:none}
-  .eyebrow{
-    display:block;
-    font-size:11px;letter-spacing:.34em;
-    color:var(--muted);font-weight:400;
-    margin-bottom:10px;
-    direction:ltr;
+  .head{text-align:center;padding:6px 0 2px}
+  .logo{width:168px;height:auto;display:block;margin:0 auto;filter:brightness(.92) saturate(1.25)}
+  h1{font-size:25px;font-weight:600;margin:12px 0 6px}
+  .tagline{color:var(--gold-deep);font-size:13.5px;font-weight:400;margin:0 0 14px}
+  .chip{
+    display:inline-flex;align-items:center;gap:7px;
+    border:1px solid var(--line);border-radius:999px;background:#fffdf8;
+    color:var(--ink-2);font-size:12px;font-weight:300;padding:6px 14px;
+    box-shadow:0 1px 2px rgba(96,74,30,.06);
   }
-  h1{
-    font-size:27px;font-weight:500;margin:0 0 8px;
-    letter-spacing:.01em;
-  }
-  .sub{margin:0;color:var(--muted);font-size:14px}
+  .chip svg{width:13px;height:13px;stroke:var(--gold);fill:none;stroke-width:1.7}
 
-  /* sections */
+  /* ---------- primary action ---------- */
+  .cta{
+    display:flex;align-items:center;gap:13px;margin-top:20px;
+    padding:16px 18px;border-radius:var(--radius);
+    background:linear-gradient(160deg,#221d15,#14110d);
+    color:#FBF6EA;text-decoration:none;
+    box-shadow:0 14px 30px rgba(22,19,14,.22), inset 0 1px 0 rgba(255,255,255,.12);
+  }
+  .cta .ico{background:rgba(208,168,48,.16);border:1px solid rgba(208,168,48,.42);color:#E9CE79}
+  .cta .label{font-size:16px;font-weight:600;display:block;line-height:1.35;color:#FBF6EA}
+  .cta .value{font-size:12.5px;font-weight:300;color:rgba(251,246,234,.7);display:block;direction:ltr;text-align:right}
+  .cta .arrow{color:rgba(233,206,121,.75)}
+
+  /* ---------- sections ---------- */
   .sec{margin-top:26px}
   .sec-title{
     display:flex;align-items:center;gap:10px;
-    font-size:12px;font-weight:500;letter-spacing:.08em;
-    color:var(--muted);margin:0 0 12px;padding:0 2px;
+    font-size:12.5px;font-weight:500;color:var(--gold-deep);
+    margin:0 0 12px;padding:0 2px;
   }
-  .sec-title::after{
-    content:"";flex:1;height:1px;background:var(--line);
-  }
+  .sec-title::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(176,141,63,.4),rgba(176,141,63,0))}
+  .sec-title svg{width:15px;height:15px;stroke:var(--gold);fill:none;stroke-width:1.6}
 
   .list{display:flex;flex-direction:column;gap:10px}
 
-  .row{
-    position:relative;
-    background:var(--card);
+  .card{
+    position:relative;display:flex;align-items:center;gap:13px;
+    padding:13px 14px;border-radius:var(--radius);
+    background:var(--paper);
     border:1px solid var(--line);
-    border-radius:var(--radius);
-    transition:border-color .15s ease, background .15s ease;
-  }
-  .row:hover{border-color:var(--line-strong);background:#131313}
-  .row:active{background:#181818}
-
-  .link{
-    display:flex;align-items:center;gap:14px;
-    padding:14px 16px;
     color:inherit;text-decoration:none;
-    border-radius:var(--radius);
+    box-shadow:0 8px 20px rgba(96,74,30,.07), inset 0 1px 0 #fff;
   }
-  .link:focus-visible{outline:2px solid #fff;outline-offset:3px}
+  .card:active{border-color:rgba(176,141,63,.5)}
 
   .ico{
-    flex:0 0 42px;width:42px;height:42px;
-    border:1px solid var(--line-strong);
-    border-radius:50%;
+    flex:0 0 44px;width:44px;height:44px;border-radius:13px;
     display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(160deg,#fff8e8,var(--gold-tint));
+    border:1px solid #ecd9ae;color:var(--gold-deep);
+    box-shadow:inset 0 1px 0 #fff, 0 2px 5px rgba(176,141,63,.10);
   }
-  .ico svg{width:19px;height:19px;stroke:#fff;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-  .ico svg.fill{fill:#fff;stroke:none}
+  .ico svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .ico svg.fill{fill:currentColor;stroke:none}
 
   .txt{min-width:0;flex:1}
-  .label{display:block;font-size:15px;font-weight:500;line-height:1.35}
-  .value{
-    display:block;font-size:13px;color:var(--muted);
-    font-weight:300;line-height:1.5;
-    direction:ltr;text-align:right;
-    overflow-wrap:break-word;
-  }
-  .value.ar{direction:rtl;text-align:right}
+  .label{display:block;font-size:15px;font-weight:500;line-height:1.4}
+  .value{display:block;font-size:12.5px;color:var(--muted);font-weight:300;line-height:1.5;overflow-wrap:anywhere}
+  .value.ltr{direction:ltr;text-align:right}
+  .arrow{flex:0 0 auto;color:#c3ad7d}
+  .arrow svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 
-  .arrow{
-    flex:0 0 auto;opacity:.45;
-    font-size:15px;line-height:1;
-  }
-  .arrow svg{width:15px;height:15px;stroke:#fff;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-
-  /* copy button */
   .copy{
-    position:absolute;top:50%;left:14px;transform:translateY(-50%);
-    background:#1a1a1a;color:#e6e6e6;
-    border:1px solid var(--line-strong);
-    border-radius:999px;
-    font-family:inherit;font-size:11px;font-weight:400;
-    padding:7px 12px;cursor:pointer;
-    transition:background .15s ease,color .15s ease,border-color .15s ease;
+    flex:0 0 auto;font-family:inherit;font-size:11.5px;font-weight:500;
+    color:var(--gold-deep);background:var(--gold-tint);
+    border:1px solid #e7d3a5;border-radius:999px;padding:7px 12px;cursor:pointer;
   }
-  .copy:hover{background:#fff;color:#000;border-color:#fff}
-  .copy.done{background:#fff;color:#000;border-color:#fff}
+  .copy:active{background:#f6e9cb}
 
-  .row.has-copy .link{padding-left:78px}
-  .row.has-copy .arrow{display:none}
-  .fill-dot{fill:#fff;stroke:none}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .tile{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;
+    padding:16px 6px 13px;border-radius:var(--radius);
+    background:var(--paper);border:1px solid var(--line);color:inherit;text-decoration:none;
+    box-shadow:0 8px 20px rgba(96,74,30,.07), inset 0 1px 0 #fff;
+  }
+  .tile .ico{width:42px;height:42px;border-radius:50%}
+  .tile span{font-size:12px;font-weight:400;color:var(--ink-2)}
 
-  /* footer */
-  .foot{
-    margin-top:34px;padding-top:22px;
-    border-top:1px solid var(--line);
-    text-align:center;color:var(--muted);font-size:13px;
+  .review{
+    display:flex;align-items:center;gap:13px;padding:15px 16px;border-radius:var(--radius);
+    background:linear-gradient(135deg,#fffaf0,var(--paper) 55%);
+    border:1px solid #e9d9b4;color:inherit;text-decoration:none;
+    box-shadow:0 10px 24px rgba(176,141,63,.10), inset 0 1px 0 #fff;
   }
-  .foot .place{margin:0 0 6px;letter-spacing:.04em}
-  .foot .tag{margin:0;font-size:12px;opacity:.75}
-  .foot a{color:#fff;text-decoration:none;border-bottom:1px solid var(--line-strong)}
-  .foot a:hover{border-bottom-color:#fff}
-  @media (max-width:360px){
-    h1{font-size:23px}
-    .link{padding:13px 13px}
-  }
+  .stars{display:flex;gap:2px;margin-bottom:5px}
+  .stars svg{width:13px;height:13px;fill:var(--gold);stroke:none}
+
+  .foot{margin-top:34px;text-align:center;color:var(--muted);font-size:11.5px}
+  .foot .rule{height:1px;background:linear-gradient(90deg,transparent,rgba(176,141,63,.4),transparent);margin-bottom:16px}
+  .foot .brand{color:var(--ink-2);font-size:12px;margin:0 0 4px}
+  .foot .place{margin:0}
 </style>
 </head>
 <body>
-<main class="board">
+<div class="wrap">
+
+  <div class="frame">
+    <img class="photo" src="img/1-hero.webp" alt="موريل برفيوم">
+  </div>
 
   <header class="head">
-    <div class="mark"><span class="crop"><img src="img/logo.png" alt="Murelle Perfume"></span></div>
-    <span class="eyebrow">MURELLE PERFUME</span>
-    <h1>تواصل مع موريل</h1>
-    <p class="sub">دوس على أي حاجة تحت وهتلاقيها فتحت على طول.</p>
+    <img class="logo" src="img/logo.png" alt="Murelle Perfume">
+    <h1>تواصل معنا</h1>
+    <p class="tagline">موريل.. عطر له حكاية</p>
+    <span class="chip">
+      <svg viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+      طنطا · الغربية · مصر
+    </span>
   </header>
 
+  <a class="cta" href="https://wa.me/201019098061">
+    <span class="ico"><svg viewBox="0 0 24 24"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.4 7.4L3.5 20.5l1.5-4.5a8.4 8.4 0 1 1 15.5-4.4Z"/><path d="M8.8 8.3c.3-.6.6-.6.9-.6h.6c.2 0 .4 0 .6.5l.7 1.7c.1.2 0 .4-.1.5l-.5.6c-.1.2-.2.3 0 .6.5.8 1.5 1.7 2.4 2.1.3.1.4.1.6-.1l.6-.7c.2-.2.3-.2.5-.1l1.6.8c.2.1.4.2.4.4 0 .2 0 1-.5 1.5-.4.5-1.2.8-1.9.8-.6 0-2.2-.3-4-1.9-1.4-1.3-2-2.7-2.2-3.2-.2-.5-.6-1.3-.6-2 0-.8.4-1.2.6-1.4Z"/></svg></span>
+    <span class="txt">
+      <span class="label">اطلب على واتساب</span>
+      <span class="value">0101 909 8061</span>
+    </span>
+    <span class="arrow"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></span>
+  </a>
+
   <section class="sec">
-    <h2 class="sec-title">الطلبات والكلام</h2>
+    <h2 class="sec-title">
+      <svg viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3c0 1.1-.9 2-2 2A16.5 16.5 0 0 1 4.5 5.5c0-1.1.9-2 2-2Z"/></svg>
+      كلمنا
+    </h2>
     <div class="list">
-
-      <div class="row">
-        <a class="link" href="https://wa.me/201019098061">
-          <span class="ico"><svg viewBox="0 0 24 24"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.4 7.4L3.5 20.5l1.5-4.5a8.4 8.4 0 1 1 15.5-4.4Z"/><path d="M8.8 8.3c.3-.6.6-.6.9-.6h.6c.2 0 .4 0 .6.5l.7 1.7c.1.2 0 .4-.1.5l-.5.6c-.1.2-.2.3 0 .6.5.8 1.5 1.7 2.4 2.1.3.1.4.1.6-.1l.6-.7c.2-.2.3-.2.5-.1l1.6.8c.2.1.4.2.4.4 0 .2 0 1-.5 1.5-.4.5-1.2.8-1.9.8-.6 0-2.2-.3-4-1.9-1.4-1.3-2-2.7-2.2-3.2-.2-.5-.6-1.3-.6-2 0-.8.4-1.2.6-1.4Z"/></svg></span>
-          <span class="txt">
-            <span class="label">واتساب</span>
-            <span class="value">اطلب أو اسأل على 01019098061</span>
-          </span>
-          <span class="arrow"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></span>
-        </a>
-      </div>
-
-      <div class="row">
-        <a class="link" href="tel:+201019098061">
-          <span class="ico"><svg viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3c0 1.1-.9 2-2 2A16.5 16.5 0 0 1 4.5 5.5c0-1.1.9-2 2-2Z"/></svg></span>
-          <span class="txt">
-            <span class="label">اتصال</span>
-            <span class="value">0101 909 8061</span>
-          </span>
-          <span class="arrow"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></span>
-        </a>
-      </div>
-
-      <div class="row">
-        <a class="link" href="https://murelleperfume.github.io">
-          <span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.2 2.4 3.3 5.4 3.3 8.5S14.2 18.1 12 20.5c-2.2-2.4-3.3-5.4-3.3-8.5S9.8 5.9 12 3.5Z"/></svg></span>
-          <span class="txt">
-            <span class="label">الموقع</span>
-            <span class="value">murelleperfume.github.io</span>
-          </span>
-          <span class="arrow"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></span>
-        </a>
-      </div>
-
+      <a class="card" href="tel:+201019098061">
+        <span class="ico"><svg viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3c0 1.1-.9 2-2 2A16.5 16.5 0 0 1 4.5 5.5c0-1.1.9-2 2-2Z"/></svg></span>
+        <span class="txt">
+          <span class="label">اتصال مباشر</span>
+          <span class="value ltr">0101 909 8061</span>
+        </span>
+        <span class="arrow"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></span>
+      </a>
     </div>
   </section>
 
   <section class="sec">
-    <h2 class="sec-title">الدفع</h2>
+    <h2 class="sec-title">
+      <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M3 10.5h18"/></svg>
+      الدفع
+    </h2>
     <div class="list">
-
-      <div class="row has-copy">
-        <a class="link" href="https://ipn.eg/S/mohamedibrahim1962002/instapay/5kCvHG">
+      <div class="card">
+        <a class="card-in" href="https://ipn.eg/S/mohamedibrahim1962002/instapay/5kCvHG" style="display:flex;align-items:center;gap:13px;flex:1;min-width:0;color:inherit;text-decoration:none">
           <span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M3 10.5h18"/><path d="M6.5 14.5h4"/></svg></span>
           <span class="txt">
             <span class="label">إنستا باي</span>
-            <span class="value">mohamedibrahim1962002@<wbr>instapay</span>
+            <span class="value ltr">mohamedibrahim1962002@<wbr>instapay</span>
           </span>
-          <span class="arrow"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></span>
         </a>
         <button class="copy" type="button" data-copy="mohamedibrahim1962002@instapay" aria-label="نسخ عنوان إنستا باي">نسخ</button>
       </div>
 
-      <div class="row has-copy">
-        <a class="link" href="tel:01019098061">
+      <div class="card">
+        <a class="card-in" href="tel:01019098061" style="display:flex;align-items:center;gap:13px;flex:1;min-width:0;color:inherit;text-decoration:none">
           <span class="ico"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></span>
           <span class="txt">
             <span class="label">فودافون كاش</span>
-            <span class="value">01019098061</span>
+            <span class="value ltr">0101 909 8061</span>
           </span>
-          <span class="arrow"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></span>
         </a>
         <button class="copy" type="button" data-copy="01019098061" aria-label="نسخ رقم فودافون كاش">نسخ</button>
       </div>
-
     </div>
   </section>
 
   <section class="sec">
-    <h2 class="sec-title">السوشيال ميديا</h2>
+    <h2 class="sec-title">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.2 2.4 3.3 5.4 3.3 8.5S14.2 18.1 12 20.5c-2.2-2.4-3.3-5.4-3.3-8.5S9.8 5.9 12 3.5Z"/></svg>
+      الموقع
+    </h2>
     <div class="list">
-
-      <div class="row">
-        <a class="link" href="https://www.facebook.com/people/Murelle/61581898640298/">
-          <span class="ico"><svg viewBox="0 0 24 24"><path d="M14.5 21v-8h2.8l.4-3.2h-3.2V7.7c0-.9.3-1.5 1.6-1.5h1.7V3.3c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v2.5H8.5V13h2.9v8Z"/></svg></span>
-          <span class="txt">
-            <span class="label">فيسبوك</span>
-            <span class="value">Murelle</span>
-          </span>
-          <span class="arrow"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></span>
-        </a>
-      </div>
-
-      <div class="row">
-        <a class="link" href="https://www.instagram.com/murelle2025/">
-          <span class="ico"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" class="fill-dot"/></svg></span>
-          <span class="txt">
-            <span class="label">إنستجرام</span>
-            <span class="value">murelle2025</span>
-          </span>
-          <span class="arrow"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></span>
-        </a>
-      </div>
-
-      <div class="row">
-        <a class="link" href="https://www.tiktok.com/@murelle_1">
-          <span class="ico"><svg viewBox="0 0 24 24"><path d="M14 3.5v9.9a3.4 3.4 0 1 1-3-3.4"/><path d="M14 3.5c.4 2.6 2 4.2 4.6 4.5"/></svg></span>
-          <span class="txt">
-            <span class="label">تيك توك</span>
-            <span class="value">murelle_1</span>
-          </span>
-          <span class="arrow"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></span>
-        </a>
-      </div>
-
+      <a class="card" href="https://murelleperfume.github.io">
+        <span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.2 2.4 3.3 5.4 3.3 8.5S14.2 18.1 12 20.5c-2.2-2.4-3.3-5.4-3.3-8.5S9.8 5.9 12 3.5Z"/></svg></span>
+        <span class="txt">
+          <span class="label">شوف كل العطور</span>
+          <span class="value ltr">murelleperfume.github.io</span>
+        </span>
+        <span class="arrow"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></span>
+      </a>
     </div>
   </section>
 
   <section class="sec">
-    <h2 class="sec-title">رأيك يهمنا</h2>
-    <div class="list">
-      <div class="row">
-        <a class="link" href="https://g.page/r/CQFaiSxqYZ2CEBI/review">
-          <span class="ico"><svg viewBox="0 0 24 24"><path d="m12 3.8 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.6 9.9l5.8-.8Z"/></svg></span>
-          <span class="txt">
-            <span class="label">قيّمنا على جوجل</span>
-            <span class="value ar">تقييمك بيساعد غيرك يلاقينا</span>
-          </span>
-          <span class="arrow"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></span>
-        </a>
-      </div>
+    <h2 class="sec-title">
+      <svg viewBox="0 0 24 24"><path d="M4 5.5h16v13H4z"/><path d="M4 6.5l8 6 8-6"/></svg>
+      تابعنا
+    </h2>
+    <div class="grid3">
+      <a class="tile" href="https://www.facebook.com/people/Murelle/61581898640298/">
+        <span class="ico"><svg viewBox="0 0 24 24"><path d="M14.5 21v-8h2.8l.4-3.2h-3.2V7.7c0-.9.3-1.5 1.6-1.5h1.7V3.3c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v2.5H8.5V13h2.9v8Z"/></svg></span>
+        <span>فيسبوك</span>
+      </a>
+      <a class="tile" href="https://www.instagram.com/murelle2025/">
+        <span class="ico"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" class="fill"/></svg></span>
+        <span>إنستجرام</span>
+      </a>
+      <a class="tile" href="https://www.tiktok.com/@murelle_1">
+        <span class="ico"><svg viewBox="0 0 24 24"><path d="M14 3.5v9.9a3.4 3.4 0 1 1-3-3.4"/><path d="M14 3.5c.4 2.6 2 4.2 4.6 4.5"/></svg></span>
+        <span>تيك توك</span>
+      </a>
     </div>
+  </section>
+
+  <section class="sec">
+    <h2 class="sec-title">
+      <svg viewBox="0 0 24 24"><path d="m12 3.8 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.6 9.9l5.8-.8Z"/></svg>
+      رأيك يهمنا
+    </h2>
+    <a class="review" href="https://g.page/r/CQFaiSxqYZ2CEBI/review">
+      <span class="ico"><svg viewBox="0 0 24 24"><path d="m12 3.8 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.6 9.9l5.8-.8Z"/></svg></span>
+      <span class="txt">
+        <span class="stars">
+          <svg viewBox="0 0 24 24"><path d="m12 3.8 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.6 9.9l5.8-.8Z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="m12 3.8 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.6 9.9l5.8-.8Z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="m12 3.8 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.6 9.9l5.8-.8Z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="m12 3.8 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.6 9.9l5.8-.8Z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="m12 3.8 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.6 9.9l5.8-.8Z"/></svg>
+        </span>
+        <span class="label">قيّمنا على جوجل</span>
+        <span class="value">تقييمك بيساعد غيرك يلاقينا</span>
+      </span>
+      <span class="arrow"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></span>
+    </a>
   </section>
 
   <footer class="foot">
-    <p class="place">طنطا · الغربية · مصر</p>
-    <p class="tag">موريل.. عطر له حكاية</p>
+    <div class="rule"></div>
+    <p class="brand">موريل برفيوم · طنطا · الغربية · مصر</p>
+    <p class="place">© 2026 كل الحقوق محفوظة</p>
   </footer>
 
-</main>
+</div>
 
 <script>
 (function(){
@@ -306,27 +307,20 @@
       var done = function(){
         var old = btn.textContent;
         btn.textContent = 'تم النسخ';
-        btn.classList.add('done');
-        setTimeout(function(){ btn.textContent = old; btn.classList.remove('done'); }, 1600);
+        setTimeout(function(){ btn.textContent = old; }, 1600);
       };
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(done, function(){ fallback(text, done); });
-      } else {
-        fallback(text, done);
+      } else { fallback(text, done); }
+      function fallback(t, cb){
+        var ta = document.createElement('textarea');
+        ta.value = t; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.opacity='0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); cb(); } catch(err){}
+        document.body.removeChild(ta);
       }
     });
   });
-  function fallback(text, done){
-    var ta = document.createElement('textarea');
-    ta.value = text;
-    ta.setAttribute('readonly','');
-    ta.style.position = 'fixed';
-    ta.style.top = '-1000px';
-    document.body.appendChild(ta);
-    ta.select();
-    try { document.execCommand('copy'); done(); } catch(err){}
-    document.body.removeChild(ta);
-  }
 })();
 </script>
 </body>
