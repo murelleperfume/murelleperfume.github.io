@@ -1,4 +1,4 @@
-/* إشعار عرض الباقات: بيظهر مرة واحدة كل يوم لكل زائر، وبيفضل مخفي بعد ما يقفله */
+/* إشعار الباقات: بيظهر مرة واحدة كل يوم لكل زائر، وبيفضل مخفي بعد ما يقفله */
 (function(){
   var KEY = 'murelle_offer_toast_v1';
   var DAY = 24 * 60 * 60 * 1000;
@@ -22,15 +22,15 @@
     var wrap = document.createElement('div');
     wrap.className = 'offer-toast';
     wrap.setAttribute('role', 'complementary');
-    wrap.setAttribute('aria-label', 'عرض الباقات');
+    wrap.setAttribute('aria-label', 'الباقات');
     wrap.innerHTML =
       '<button class="offer-toast-x" type="button" aria-label="إغلاق">&times;</button>' +
-      '<div class="offer-toast-label">عرض الباقات</div>' +
+      '<div class="offer-toast-label">الباقات</div>' +
       '<p class="offer-toast-text">' +
         '<span class="offer-toast-line">٥٠ مل: ٣٠٠ · ٥٤٠ · ٦٦٦</span>' +
         '<span class="offer-toast-line">١٠٠ مل: ٦٠٠ · ١٠٨٠ · ١٣٣٢</span>' +
       '</p>' +
-      '<a class="offer-toast-btn" href="' + offerHref() + '">شوف العرض</a>';
+      '<a class="offer-toast-btn" href="' + offerHref() + '">شوف الباقات</a>';
 
     wrap.querySelector('.offer-toast-x').addEventListener('click', function(){
       remember();
