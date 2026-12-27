@@ -23,6 +23,7 @@
 .total-box .sum-row{display:flex;justify-content:space-between;gap:10px;line-height:1.9}
 .total-box .sum-row b{font-weight:600;white-space:nowrap}
 .total-box .sum-note{line-height:1.9;color:var(--muted)}
+.total-box .sum-row s{font-weight:400;color:var(--muted);font-size:11px;margin-inline-end:5px}
 </style>
 </head>
 <body>
@@ -112,7 +113,7 @@
 
       <div class="total-box">
         <span class="t" id="totalLabel">الإجمالي</span>
-        <span class="v"><s id="realTotal" style="display:none"></s><span id="total">—</span></span>
+        <span class="v"><span id="total">—</span></span>
         <div class="bundle-line" id="bundleLine" style="display:none"></div>
         <div class="sum" id="sumLine"></div>
       </div>
@@ -327,13 +328,14 @@ function updateTotal(){
   var m = orderMath();
   var sum = document.getElementById('sumLine');
   var label = document.getElementById('totalLabel');
-  var rt = document.getElementById('realTotal'), tb = document.querySelector('.total-box');
   if (!m.items){
     totalEl.textContent = '—'; sum.innerHTML = ''; label.textContent = 'الإجمالي';
   } else {
     totalEl.textContent = fmt(m.total);
     label.textContent = m.ship == null ? 'الإجمالي (بدون الشحن)' : 'الإجمالي المطلوب دفعه';
-    var rows = ['<div class="sum-row"><span>سعر العطر</span><b>' + fmt(m.items) + '</b></div>'];
+    var reg = m.pr * m.q;
+    var priceCell = (m.bundle && reg > m.items) ? '<s>' + fmt(reg) + '</s> ' + fmt(m.items) : fmt(m.items);
+    var rows = ['<div class="sum-row"><span>سعر العطر</span><b>' + priceCell + '</b></div>'];
     if (m.ship == null){
       if (m.cod) rows.push('<div class="sum-row"><span>رسوم الدفع عند الاستلام</span><b>' + fmt(m.cod) + '</b></div>');
       rows.push('<div class="sum-note">الشحن بيتحسب أول ما تختار المحافظة: ٣٠ جنيه طنطا · ٩٠ جنيه باقي المحافظات</div>');
@@ -343,9 +345,6 @@ function updateTotal(){
     }
     sum.innerHTML = rows.join('');
   }
-  if (m.bundle && m.items && m.real > m.total){
-    rt.style.display = 'inline'; rt.textContent = fmt(m.real); tb.classList.add('has-was');
-  } else { rt.style.display = 'none'; rt.textContent = ''; tb.classList.remove('has-was'); }
   var bl = document.getElementById('bundleLine');
   if (m.bundle && m.items){ bl.style.display = 'block'; bl.textContent = m.label; }
   else { bl.style.display = 'none'; bl.textContent = ''; }
