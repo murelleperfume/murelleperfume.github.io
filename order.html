@@ -46,7 +46,7 @@
   <div class="container">
     <div class="sec-title">
       <h1>اطلب أونلاين</h1>
-      <p>اختار العطر والمقاس والكمية، واكتب اسمك ورقمك وعنوانك، واختار طريقة الدفع، وأتم الأوردر. الدفع عند الاستلام أو تحويل إنستا باي / فودافون كاش.</p>
+      <p>اختار العطر والمقاس والكمية، واكتب اسمك ورقمك وعنوانك، واختار طريقة الدفع، وأتم الأوردر. الدفع عند الاستلام أو تحويل إنستا باي / فودافون كاش. الشحن ٣٠ جنيه داخل طنطا و٩٠ جنيه لباقي المحافظات، وبيتحسب في الإجمالي قبل ما تأكد.</p>
     </div>
 
     <form id="orderForm" class="card" method="post" action="https://script.google.com/macros/s/AKfycbzrO1Z59eNWMAhF1Q54x41pNLnFffnCf4UgqhUVOF9h2AMTUJpI6XhJsnJ9G6iwUsw/exec" novalidate>
@@ -135,7 +135,7 @@
           <label for="gov">المحافظة <span class="req">*</span></label>
           <select id="gov" name="gov" required>
             <option value="">اختار المحافظة</option>
-            <option value="طنطا">طنطا (توصيل نفس اليوم)</option>
+            <option value="طنطا">طنطا (شحن ٣٠ جنيه — توصيل نفس اليوم)</option>
             <option value="الغربية">الغربية</option>
             <option value="القاهرة">القاهرة</option>
             <option value="الجيزة">الجيزة</option>
@@ -184,7 +184,7 @@
           <option value="الدفع عند الاستلام" selected>الدفع عند الاستلام (رسوم تحصيل ٢٠ جنيه)</option>
           <option value="تحويل إنستا باي / فودافون كاش">تحويل إنستا باي / فودافون كاش (بدون رسوم)</option>
         </select>
-        <div id="codNote" style="display:none;margin-top:8px;font-size:.9rem;opacity:.85">رسوم التحصيل للدفع عند الاستلام ٢٠ جنيه، ظاهرة في الإجمالي فوق. التحويل بإنستا باي أو فودافون كاش من غير الرسوم دي. الشحن بيتحدد معاك على واتساب قبل التسليم.</div>
+        <div id="codNote" style="display:none;margin-top:8px;font-size:.9rem;opacity:.85">رسوم التحصيل للدفع عند الاستلام ٢٠ جنيه، ظاهرة في سطر جوه الإجمالي فوق. التحويل بإنستا باي أو فودافون كاش من غير الرسوم دي.</div>
       </div>
 
       <div class="field">
@@ -197,7 +197,7 @@
       </div>
       <input type="hidden" id="ts" name="ts" value="">
 
-      <div class="ship-note" id="shipNote">طنطا (المدينة): توصيل نفس اليوم · باقي المحافظات ومنها باقي مدن الغربية: التوصيل من ٢ لـ ٥ أيام عمل · الشحن بيتحدد معاك على واتساب قبل التسليم · الدفع عند الاستلام بيضيف ٢٠ جنيه رسوم تحصيل · الإجمالي اللي فوق هو اللي هتدفعه.</div>
+      <div class="ship-note" id="shipNote">طنطا (المدينة): شحن ٣٠ جنيه وتوصيل نفس اليوم · باقي المحافظات ومنها باقي مدن الغربية: شحن ٩٠ جنيه، والتوصيل من ٢ لـ ٥ أيام عمل · الدفع عند الاستلام بيضيف ٢٠ جنيه رسوم تحصيل · الإجمالي اللي فوق هو اللي هتدفعه بالشحن والرسوم.</div>
 
       <div class="fail" id="failBox">حصلت مشكلة أثناء إرسال الأوردر. جرب تاني، أو اطلب على واتساب.</div>
 
@@ -207,7 +207,7 @@
 
     <div class="card" id="payInfo" style="margin-top:16px;text-align:center;padding:20px">
       <h2 style="font-size:1.1rem;margin:0 0 8px">الدفع بالتحويل</h2>
-      <p style="margin:0 0 8px;font-size:.9rem">الدفع عند الاستلام بيضيف ٢٠ جنيه رسوم تحصيل (ظاهرة في الإجمالي فوق)، والتحويل من غير زيادة. الشحن بيتحدد معاك على واتساب قبل التسليم.</p>
+      <p style="margin:0 0 8px;font-size:.9rem">الدفع عند الاستلام بيضيف ٢٠ جنيه رسوم تحصيل (ظاهرة في الإجمالي فوق)، والتحويل من غير زيادة.</p>
       <p style="margin:0 0 4px">إنستا باي:</p>
       <p dir="ltr" style="margin:0 0 12px;font-weight:600;user-select:all">mohamedibrahim1962002@instapay</p>
       <p style="margin:0 0 4px">فودافون كاش:</p>
@@ -306,10 +306,10 @@ function unitPrice(total, q){
   }
   return Math.round((total/q)*100)/100;
 }
-var COD_FEE = 20;
-/* الشحن مبقاش بيتحسب في الأوردر: بيتحدد مع العميل على واتساب قبل التسليم */
+var COD_FEE = 20, SHIP_TANTA = 30, SHIP_OTHER = 90;
 function isTanta(gov){ return gov === 'طنطا'; }
-function shipFor(gov){ return 0; }
+/* الشحن بيتحسب في الأوردر: ٣٠ جنيه داخل طنطا، ٩٠ جنيه باقي المحافظات */
+function shipFor(gov){ if (!gov) return null; return isTanta(gov) ? SHIP_TANTA : SHIP_OTHER; }
 function orderMath(){
   var q = Math.min(3, Math.max(1, parseInt(qtyInp.value||'1',10)));
   var pr = currentPrice();
@@ -332,10 +332,15 @@ function updateTotal(){
     totalEl.textContent = '—'; sum.innerHTML = ''; label.textContent = 'الإجمالي';
   } else {
     totalEl.textContent = fmt(m.total);
-    label.textContent = 'الإجمالي المطلوب دفعه';
+    label.textContent = m.ship == null ? 'الإجمالي (بدون الشحن)' : 'الإجمالي المطلوب دفعه';
     var rows = ['<div class="sum-row"><span>سعر العطر</span><b>' + fmt(m.items) + '</b></div>'];
-    if (m.cod) rows.push('<div class="sum-row"><span>رسوم الدفع عند الاستلام</span><b>' + fmt(m.cod) + '</b></div>');
-    rows.push('<div class="sum-note">الشحن بيتحدد معاك على واتساب قبل التسليم</div>');
+    if (m.ship == null){
+      if (m.cod) rows.push('<div class="sum-row"><span>رسوم الدفع عند الاستلام</span><b>' + fmt(m.cod) + '</b></div>');
+      rows.push('<div class="sum-note">الشحن بيتحسب أول ما تختار المحافظة: ٣٠ جنيه طنطا · ٩٠ جنيه باقي المحافظات</div>');
+    } else {
+      rows.push('<div class="sum-row"><span>الشحن (' + (isTanta(govSel.value) ? 'طنطا' : 'باقي المحافظات') + ')</span><b>' + fmt(m.ship) + '</b></div>');
+      if (m.cod) rows.push('<div class="sum-row"><span>رسوم الدفع عند الاستلام</span><b>' + fmt(m.cod) + '</b></div>');
+    }
     sum.innerHTML = rows.join('');
   }
   if (m.bundle && m.items && m.real > m.total){
@@ -422,8 +427,9 @@ orderFormEl.addEventListener('submit', function(ev){
     qty: String(m.q),
     price: String(m.bundle ? unitPrice(m.items, m.q) : m.pr),
     total: String(m.items),
+    ship: String(m.ship || 0),
     offer: m.label,
-    notes: ('[' + payVal + (m.cod ? ' +20 جنيه' : '') + ']' + (m.label ? ' [' + m.label + ']' : '') + ' ' + notesText).trim() + ' · رقم الأوردر ' + ref,
+    notes: ('[' + payVal + (m.cod ? ' +20 جنيه' : '') + (m.ship ? ' + شحن ' + m.ship + ' جنيه' : '') + ']' + (m.label ? ' [' + m.label + ']' : '') + ' ' + notesText).trim() + ' · رقم الأوردر ' + ref,
     company: document.getElementById('company').value,
     ts: document.getElementById('ts').value
   });

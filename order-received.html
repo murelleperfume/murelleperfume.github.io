@@ -173,7 +173,7 @@ function waText(){
     name ? 'الاسم: ' + name : '',
     'العطر: ' + product + ' — ' + ar(size) + ' × ' + ar(qty),
     'الإجمالي: ' + fmt(tot) + (fee ? ' (شامل رسوم الدفع عند الاستلام)' : ''),
-    'الشحن بيتحدد معاك على واتساب قبل التسليم',
+    ship ? 'الشحن: ' + fmt(ship) : '',
     [city, gov].filter(function(x){ return x; }).join('، ') ? 'العنوان: ' + [city, gov].filter(function(x){ return x; }).join('، ') : '',
     pay ? 'الدفع: ' + pay : ''].filter(function(x){ return x; }).join('\n');
 }
@@ -224,7 +224,7 @@ if (g('status') === 'failed'){
   row('الكمية', ar(qty) + ' زجاجة');
   row('سعر العطر', fmt(items));
   if (ship) row('الشحن (' + (tanta ? 'طنطا' : 'باقي المحافظات') + ')', fmt(ship));
-  else row('الشحن', 'بيتحدد معاك على واتساب قبل التسليم');
+  else row('الشحن', 'مجاني');
   if (fee) row('رسوم الدفع عند الاستلام', fmt(fee));
   if (pay) row('طريقة الدفع', esc(pay));
   if (gov) row('العنوان', esc([city, gov].filter(function(x){ return x; }).join('، ')));
@@ -250,7 +250,7 @@ if (g('status') === 'failed'){
   } else {
     payBox.innerHTML =
       '<h2>الدفع عند الاستلام</h2>' +
-      '<p>هتدفع ' + fmt(tot) + ' للمندوب وقت التسليم، والإجمالي ده شامل رسوم التحصيل. الشحن بيتحدد معاك على واتساب قبل التسليم.</p>';
+      '<p>هتدفع ' + fmt(tot) + ' للمندوب وقت التسليم. الإجمالي ده شامل الشحن ورسوم التحصيل.</p>';
     payBox.style.display = 'block';
   }
 
