@@ -427,6 +427,7 @@ orderFormEl.addEventListener('submit', function(ev){
     price: String(m.bundle ? unitPrice(m.items, m.q) : m.pr),
     total: String(m.items),
     ship: String(m.ship || 0),
+    cod: String(m.cod || 0),
     offer: m.label,
     notes: ('[' + payVal + (m.cod ? ' +20 جنيه' : '') + (m.ship ? ' + شحن ' + m.ship + ' جنيه' : '') + ']' + (m.label ? ' [' + m.label + ']' : '') + ' ' + notesText).trim() + ' · رقم الأوردر ' + ref,
     company: document.getElementById('company').value,
